@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dženana · Product designer</title>
+<meta name="claude:search" content="A product designer's portfolio that opens on a painted landscape with swaying trees, which the view dives into as you scroll. Selected work shows three app projects in matching phone-screen thumbnails, each opening into a case study with live prototypes, followed by her story from recruiting to design, values on layered torn-paper strips, and contact buttons over the landscape. Elegant serif headings with a clean sans, earthy paper tones. Also known as a UX portfolio or narrative design site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500&family=Inter:wght@500&family=Fraunces:wght@500&family=Plus+Jakarta+Sans:wght@500&family=Barlow+Semi+Condensed:ital,wght@0,500;1,300;1,400;1,500&family=Barlow+Condensed:ital,wght@1,800&family=Mulish:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Two typefaces, four sizes:
+   display  Newsreader  page and section titles
+   heading  Newsreader  project names, values, sub-heads, quotes
+   body     Instrument Sans   18px
+   small    Instrument Sans   15px, labels and meta */
+:root{color-scheme:light;--paper:#f2ebdc;--paper2:#e9dfca;--ink:#2b2822;--soft:#6a6152;--moss:#4f5a36;--line:#d4c7ad;
+--serif:"Newsreader",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;
+--disp:clamp(44px,6.2vw,96px);--head:clamp(30px,3vw,42px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--sans);overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.3;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+.disp{font-size:var(--disp);line-height:.92;letter-spacing:-.02em}
+.head{font:400 var(--head)/1.1 var(--serif)}
+.small{font-size:15px;line-height:1.45;color:var(--soft);margin:0}
+em{font-style:italic}
+p{margin:0 0 1em;max-width:36em}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;font:600 16px var(--sans);text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);transition:background .25s,color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn.fill:hover{background:var(--moss);border-color:var(--moss)}
+.btn:not(.fill):hover{background:var(--ink);color:var(--paper)}
+.rv{opacity:0;transform:translate(var(--x,0),28px) rotate(var(--r,0deg));transition:opacity 1.1s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:rotate(var(--r,0deg))}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.dive{height:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:rotate(var(--r,0deg))}html{scroll-behavior:auto}}
+
+/* Bod voice onboarding preview: lettering, colours and placement taken from the original artwork */
+@font-face{font-family:'FK Screamer Bodiq';src:url(fonts/bodiq.woff2) format('woff2');font-display:block}
+.bodvo{position:relative;aspect-ratio:1200/854;border-radius:16px;overflow:hidden;background:#e8e8e8;container-type:inline-size}
+.bodvo .wm{position:absolute;left:-6.1cqw;top:4.5cqw;font:400 58.33cqw/1 'FK Screamer Bodiq','Barlow Condensed',sans-serif;color:#b4f441;letter-spacing:.04em;white-space:nowrap;pointer-events:none;user-select:none}
+.bodvo .phn{position:absolute;left:50%;top:12.5%;width:24cqw;height:50.4cqw;transform:translateX(-50%);border-radius:4.2cqw;background:#0b0f15;padding:.7cqw;box-shadow:0 0 0 .2cqw #2a313c,-1.6cqw 2cqw 2.6cqw -.4cqw rgba(14,19,27,.5)}
+.bodvo .sc{position:relative;height:100%;border-radius:3.5cqw;background:#0e131b;overflow:hidden;color:#f6f6f6}
+.bodvo .isl{position:absolute;top:1.3cqw;left:50%;transform:translateX(-50%);width:6.8cqw;height:1.9cqw;border-radius:2cqw;background:#000}
+.bodvo .hd{position:absolute;top:4.6cqw;left:1.7cqw;right:1.7cqw;display:flex;justify-content:space-between;align-items:center;font:400 2.3cqw 'FK Screamer Bodiq','Barlow Condensed',sans-serif;letter-spacing:.02em}
+.bodvo .hd b{font-weight:400}.bodvo .hd span{font:500 1.2cqw Mulish,var(--sans);letter-spacing:.08em;color:#a4aec2}
+.bodvo .bar{position:absolute;top:7.9cqw;left:0;right:0;height:.25cqw;background:#242f42}
+.bodvo .bar i{display:block;height:100%;width:12%;background:#b4f441;transition:width .8s ease}
+.bodvo canvas{position:absolute;left:50%;top:46%;width:20cqw;height:20cqw;transform:translate(-50%,-50%)}
+.bodvo .q{position:absolute;left:8%;right:8%;top:73%;margin:0;text-align:center;font:500 1.6cqw/1.3 'Barlow Semi Condensed',var(--sans);color:#f6f6f6;min-height:5cqw;transition:opacity .35s}
+.bodvo .kb{position:absolute;right:1.5cqw;bottom:2.4cqw;width:2.8cqw;height:2.8cqw;border-radius:50%;background:#242f42;display:grid;place-items:center}
+.bodvo .kb::after{content:"";width:1.3cqw;height:.9cqw;border:.15cqw solid #a4aec2;border-radius:.3cqw}
+.bodvo .home{position:absolute;bottom:1.1cqw;left:50%;transform:translateX(-50%);width:10cqw;height:.4cqw;border-radius:.3cqw;background:#f6f6f6;opacity:.85}
+.bodvo .bub{position:absolute;padding:1.8cqw 2.3cqw;border-radius:1.2cqw;background:#1a1f29;color:#f6f6f6;font:italic 300 1.95cqw/1.25 'Barlow Semi Condensed',sans-serif;text-align:center;box-shadow:0 1.4cqw 3cqw -1cqw rgba(14,19,27,.45);opacity:0;transform:translateY(1.4cqw) scale(.96);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.bodvo .bub.in{opacity:1;transform:none}
+.bodvo .bub.now{box-shadow:0 0 0 .25cqw #b4f441,0 1.4cqw 3cqw -1cqw rgba(14,19,27,.45)}
+.bodvo .b1{right:59%;top:28%}.bodvo .b2{right:58%;top:51%}.bodvo .b3{left:56%;top:34%}.bodvo .b4{left:58%;top:55%}
+@media(prefers-reduced-motion:reduce){.bodvo .bub{transition:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,18px);transition:background .5s,box-shadow .5s}
+.top.solid{background:color-mix(in srgb,var(--paper) 92%,transparent);box-shadow:0 1px 0 var(--line)}
+.logo{font:400 28px var(--serif);text-decoration:none;white-space:nowrap}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.crumb{font:400 28px var(--serif);color:var(--soft);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:crumbIn .4s ease}
+.crumb::before{content:"/ ";color:var(--line)}
+.crumb:hover{color:var(--ink)}
+@keyframes crumbIn{from{opacity:0;transform:translateY(4px)}}
+@media(max-width:560px){.logo,.crumb{font-size:22px}.brand{gap:6px}.nav a{padding:0 9px;font-size:14px}}
+.nav{display:flex;gap:2px;background:color-mix(in srgb,var(--paper) 85%,transparent);border-radius:99px;padding:3px}
+.top.solid .nav{background:none}
+.nav a{font:500 15px var(--sans);padding:0 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;text-decoration:none}
+.nav a:hover,.nav a[aria-current]{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+</style>
+<header class="top" id="top">
+ <div class="brand"><a class="logo" href="#top-of-page" title="Dženana, pronounced /dʒˈɛnana/">Dženana</a><a class="crumb" id="crumb" href="#aura" hidden></a></div>
+ <nav class="nav" aria-label="Main">
+  <a href="#work" data-n="work">Work</a>
+  <a href="#about" data-n="about">About</a>
+  <a href="#contact" data-n="contact">Contact</a>
+ </nav>
+</header>
+
+<div id="home">
+
+<style>
+.dive{position:relative;height:210vh}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+.stage{position:absolute;top:50%;width:max(100vw,177.78vh);aspect-ratio:1344/756;right:calc((100vw - max(100vw,177.78vh))*.32);transform:translateY(-50%)}
+.lay{position:absolute;inset:0;transform-origin:52% 72%;will-change:transform}
+.lay img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;pointer-events:none}
+.sw{position:absolute;inset:0}
+.trees .a{transform-origin:72.5% 82%;animation:swA 7s ease-in-out infinite}
+.trees .b{transform-origin:72.5% 82%;animation:swB 4.3s ease-in-out infinite}
+.trunk .a{transform-origin:96% 98%;animation:trA 9s ease-in-out infinite}
+.branch .a{transform-origin:95% 43%;animation:brA 5.6s ease-in-out infinite}
+.branch .b{transform-origin:95% 43%;animation:brB 3.1s ease-in-out infinite -1.2s}
+@keyframes swA{0%,100%{transform:rotate(-.45deg)}50%{transform:rotate(.55deg)}}
+@keyframes swB{0%,100%{transform:rotate(.15deg)}50%{transform:rotate(-.2deg) skewX(.3deg)}}
+@keyframes trA{0%,100%{transform:rotate(-.12deg)}50%{transform:rotate(.18deg)}}
+@keyframes brA{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.3deg)}}
+@keyframes brB{0%,100%{transform:rotate(.35deg)}50%{transform:rotate(-.45deg)}}
+.pro{position:absolute;inset:0;display:flex;align-items:center;padding-inline:max(6vw,20px);padding-top:40px;z-index:2}
+.pro .in{max-width:min(720px,58vw)}
+.pro h1{margin:0 0 26px;font-size:clamp(46px,6vw,96px);line-height:1.04;letter-spacing:-.025em}
+.pro h1 em{color:var(--moss)}
+.pro p{font-size:18px;font-weight:500;color:var(--ink);max-width:30em;margin:clamp(28px,6vh,64px) 0 30px;text-shadow:0 0 2px var(--paper),0 0 8px var(--paper),0 0 18px var(--paper),0 0 30px color-mix(in srgb,var(--paper) 80%,transparent)}
+.pro .pron{color:#544c40}
+.pro .btn:not(.fill){background:color-mix(in srgb,var(--paper) 85%,transparent);backdrop-filter:blur(4px)}
+.pro .btn:not(.fill):hover{background:var(--ink)}
+.pron{color:var(--soft);white-space:nowrap}
+@media(min-width:761px){.pro{background:linear-gradient(to right,color-mix(in srgb,var(--paper) 86%,transparent) 0,color-mix(in srgb,var(--paper) 72%,transparent) 42%,transparent 70%)}}
+@media(max-width:760px){.pro{align-items:flex-start;padding-top:104px;background:linear-gradient(to bottom,color-mix(in srgb,var(--paper) 80%,transparent) 0 46%,transparent 72%)}.pro .in{max-width:100%}}
+</style>
+<section class="dive" id="top-of-page" aria-label="Introduction"><div class="scene">
+ <div class="stage">
+  <div class="lay" data-d=".08"><img src="img/bg.webp" alt=""></div>
+  <div class="lay" data-d=".18"><img src="img/ground.webp" alt=""></div>
+  <div class="lay trees" data-d=".26"><div class="sw a"><div class="sw b"><img src="img/trees.webp" alt=""></div></div></div>
+  <div class="lay trunk" data-d=".4"><div class="sw a"><img src="img/trunk.webp" alt=""></div></div>
+  <div class="lay branch" data-d=".46"><div class="sw a"><div class="sw b"><img src="img/branch.webp" alt=""></div></div></div>
+ </div>
+ <div class="pro" id="pro"><div class="in">
+  <h1 class="disp">Crafting products that feel clear, <em>kind</em> and easy to trust.</h1>
+  <p>I’m Dženana <span class="pron" title="Pronounced JEH-na-na">/dʒˈɛnana/</span>, a product designer with a recruiter’s ear for what people really need. I turn messy, human problems into calm and clear products.</p>
+  <div class="btns"><a class="btn fill" href="#work">View my work</a><a class="btn" href="#about">About me</a></div>
+ </div></div>
+</div></section>
+
+<style>
+.sec{position:relative;overflow-x:clip;padding-block:clamp(84px,11vw,150px);background:var(--bg,var(--paper))}
+.torn{margin-top:-18px}
+#work.torn{margin-top:-8px}
+.sec>.wrap>h2{margin-bottom:clamp(36px,5vw,64px)}
+/* project thumbnails: one template, each in its project's own colours */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(64px,8vw,104px) clamp(20px,3vw,36px)}
+.proj{text-decoration:none;display:block}
+.proj.big{grid-column:1/-1;font:inherit;max-width:none}
+.thumb{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:4/3;background:var(--tb);isolation:isolate}
+.proj.big .thumb{aspect-ratio:16/8}
+.thumb .dec{position:absolute;inset:0;z-index:-1}
+.ph{position:absolute;width:var(--pw,27%);left:50%;top:12%;padding:1.1%;background:#1d1c1a;border-radius:15%/7%;box-shadow:0 30px 50px -20px #0007;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.proj.big .ph{--pw:17%;top:10%}
+.ph img{display:block;width:100%;border-radius:13.5%/6.3%}
+.ph.m{transform:translateX(-50%);z-index:2}
+.ph.l{transform:translateX(-122%) rotate(-7deg) translateY(9%)}
+.ph.r{transform:translateX(22%) rotate(7deg) translateY(9%)}
+.proj:hover .ph.m{transform:translateX(-50%) translateY(-3%)}
+.proj:hover .ph.l{transform:translateX(-132%) rotate(-10deg) translateY(7%)}
+.proj:hover .ph.r{transform:translateX(32%) rotate(10deg) translateY(7%)}
+.info{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding-top:20px}
+.ttl{padding-bottom:clamp(16px,1.8vw,22px)}
+.ttl h3{margin-bottom:4px}
+.proj .ttl h3.head{font:400 var(--head)/1.1 var(--serif);letter-spacing:normal}
+.proj .ttl p.small{font-family:var(--sans);font-style:normal;font-weight:400;font-size:clamp(16px,1.35vw,18px);line-height:1.45;color:color-mix(in srgb,var(--ink) 75%,var(--soft));max-width:22em;margin:0}
+.info{padding-top:clamp(16px,1.8vw,22px)!important}
+.proj.big .info{padding-top:clamp(22px,2.6vw,32px)}
+.thumb .more{position:absolute;right:clamp(12px,1.6vw,20px);bottom:clamp(12px,1.6vw,20px);z-index:3;background:var(--paper);border-color:var(--paper);box-shadow:0 10px 24px -12px #0006}
+.proj:hover .thumb .more,.proj:focus-visible .thumb .more{border-color:var(--ink)}
+@media(max-width:480px){.thumb .more{font-size:14px;min-height:40px;padding:0 16px}}
+.tag{display:inline-block;font:500 13px var(--sans);padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin-left:8px;vertical-align:2px;color:var(--ink)}
+.more{font:600 16px var(--sans);display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;border:1.5px solid var(--ink);color:var(--ink);transition:background .25s,color .25s}
+.proj:hover .more,.proj:focus-visible .more{background:var(--ink);color:var(--paper)}
+.thumb{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.proj:hover .thumb,.proj:focus-visible .thumb{transform:translateY(-4px);box-shadow:0 26px 44px -26px #4a3c2580}
+.proj h3{transition:color .25s}.proj:hover h3,.proj:focus-visible h3{color:var(--moss)}
+.more b{transition:transform .3s;font-weight:600}.proj:hover .more b{transform:translateX(5px)}
+@media(min-width:961px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);row-gap:clamp(40px,4vw,56px)}.grid{grid-template-rows:repeat(4,auto);row-gap:0}.proj{display:grid;grid-template-rows:subgrid;grid-row:span 2}.proj:nth-child(2) .thumb{margin-bottom:clamp(40px,4vw,56px)}.proj.big{grid-column:1;grid-row:1/span 4}.proj.big .ttl{grid-row:1}.proj.big .thumb{grid-row:2/span 3;aspect-ratio:auto;min-height:440px}.proj.big .ph{--pw:31%;top:20%}}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.proj.big .thumb{aspect-ratio:4/3}.proj.big .ph{--pw:27%;top:12%}}
+</style>
+<section class="sec torn" id="work">
+ <div class="wrap">
+  <h2 class="disp rv">Selected work</h2>
+  <div class="grid">
+   <a class="proj big rv" href="#aura" style="--tb:linear-gradient(170deg,#f6dccb 0%,#f4f0e8 50%,#d3e0ea 100%)">
+    <div class="ttl"><h3 class="head">Aura</h3><p class="small">A calm companion for quitting smoking, at your own pace</p></div>
+    <div class="thumb">
+     <svg class="dec" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-width="30"><path d="M300 820V620a500 500 0 0 1 1000 0v200" stroke="#3f6e9e" opacity=".16"/><path d="M380 820V620a420 420 0 0 1 840 0v200" stroke="#d9714a" opacity=".3"/><path d="M460 820V620a340 340 0 0 1 680 0v200" stroke="#3f6e9e" opacity=".26"/></g></svg>
+     <div class="ph l"><img src="img/n_aura_welcome.webp?v=3" alt="Aura welcome screen" loading="lazy"></div>
+     <div class="ph m"><img src="img/n_aura_home-grad.webp?v=3" alt="Aura home while quitting gradually, ten cigarettes left today" loading="lazy"></div>
+     <div class="ph r"><img src="img/n_aura_journey.webp?v=3" alt="Aura journey screen with daily limits and cravings" loading="lazy"></div>
+     <span class="more">Case study and live prototype <b>→</b></span>
+    </div>
+   </a>
+   <a class="proj rv" href="#selo" style="--tb:#f9f0d6">
+    <div class="ttl"><h3 class="head">Selo</h3><p class="small">A marketplace for pre-loved kids’ clothes, toys and gear</p></div>
+    <div class="thumb">
+     <svg class="dec" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M90 380c40-150 220-210 340-150s250 10 300 110-60 220-250 210-430-20-390-170z" fill="#b8d0b8" opacity=".75"/><circle cx="640" cy="150" r="90" fill="#fce3a6"/></svg>
+     <div class="ph l"><img src="img/n_selo_welcome.webp?v=3" alt="Selo welcome screen" loading="lazy"></div>
+     <div class="ph m"><img src="img/n_selo_home.webp?v=3" alt="Selo home, shopping for Ema, 12 to 18 months" loading="lazy"></div>
+     <div class="ph r"><img src="img/n_selo_item.webp?v=3" alt="Selo item page for a pink floral cardigan" loading="lazy"></div>
+     <span class="more">Case study and live prototype <b>→</b></span>
+    </div>
+   </a>
+   <a class="proj rv" href="#bodiq" style="--tb:#1f2b22">
+    <div class="ttl"><h3 class="head">Bodiq</h3><p class="small">An AI trainer that adapts to beginners</p></div>
+    <div class="thumb">
+     <svg class="dec" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#b4f441" opacity=".5"><circle cx="120" cy="470" r="110"/><circle cx="690" cy="140" r="70"/><circle cx="700" cy="470" r="34"/><circle cx="90" cy="150" r="22"/></g></svg>
+     <div class="ph l"><img src="img/n_bodiq_b3.webp" alt="Bodiq summary of goals and injuries" loading="lazy"></div>
+     <div class="ph m"><img src="img/n_bodiq_b1.webp" alt="Bodiq home with a lower-body workout" loading="lazy"></div>
+     <div class="ph r"><img src="img/n_bodiq_b2.webp" alt="Bodiq live workout tracking form" loading="lazy"></div>
+     <span class="more">Case study and live prototype <b>→</b></span>
+    </div>
+   </a>
+  </div>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.arch{border-radius:999px 999px 4px 4px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 60px -30px #4a3c2580;max-width:420px;width:100%;justify-self:center}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.two h2{margin-bottom:28px}
+.path{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px;position:relative}
+.path li:not(:last-child)::after{content:"";position:absolute;left:6px;top:20px;bottom:-21px;width:1px;background:var(--moss);opacity:.35}
+.path li.here::after{content:"";position:absolute;left:6px;top:24px;height:72px;border-left:1.5px dotted var(--moss);opacity:.7;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.path li{position:relative;padding-left:32px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:baseline}
+.path li::before{content:"";position:absolute;left:0;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--moss)}
+.path li.here::before{background:var(--moss)}
+.path b{font-weight:500}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.arch{max-width:320px}}
+@media(max-width:480px){.path li{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<section class="sec torn" id="about" style="--bg:var(--paper2)">
+ <div class="wrap two">
+  <figure class="rv" style="margin:0;--r:-1.5deg"><div class="arch"><img src="img/me_about.webp" alt="Portrait of Dženana in a dark turtleneck, arms crossed, smiling"></div></figure>
+  <div>
+   <h2 class="disp rv">From recruiting to design</h2>
+   <p class="rv">For eight years I worked in talent acquisition at fast-growing tech companies and global talent platforms, alongside product, design and engineering teams. It taught me to listen closely and to notice what people need but don’t say.</p>
+   <p class="rv">That curiosity is what led me to design, and it’s still where every project starts.</p>
+   <ol class="path rv">
+    <li><span class="small"></span><b>BA & MA, English language and literature</b></li>
+    <li><span class="small">2015 onwards</span><b>Recruiting and talent acquisition at fast-growing tech companies and global talent platforms</b></li>
+    <li><span class="small">2023 – 2025</span><b>UX and product design at General Assembly and CareerFoundry</b></li>
+    <li class="here"><span class="small">2023 onwards</span><b>Product designer: freelance and consulting work</b></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<style>
+/* values as torn strips of paper, layered like the collage in the opening scene */
+.strips{display:grid;margin-top:8px}
+.stw{filter:drop-shadow(0 10px 12px #4a3c2530);margin-top:-12px}
+.stw:nth-child(odd){justify-self:start;--x:-60px}.stw:nth-child(even){justify-self:end;--x:60px}
+.strip{width:min(940px,92vw);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px 32px;align-items:baseline;padding:34px clamp(24px,5vw,64px) 38px;background:var(--c);clip-path:var(--cp)}
+.strip p{margin:0;color:#4a4338}
+.stw:nth-child(odd) .strip{transform:rotate(-1deg)}.stw:nth-child(even) .strip{transform:rotate(.8deg)}
+@media(max-width:640px){.strip{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:641px){.strips{--off:clamp(0px,5vw,72px);--pad:clamp(24px,5vw,64px)}.strips>.stw{justify-self:stretch}.strip{width:calc(100% - var(--off));grid-template-columns:minmax(0,300px) minmax(0,1fr)}.stw:nth-child(odd) .strip{padding-left:calc(var(--pad) + var(--off))}.stw:nth-child(even) .strip{margin-left:var(--off);padding-right:calc(var(--pad) + var(--off))}}
+</style>
+<section class="sec torn" id="values">
+ <div class="wrap">
+  <h2 class="disp rv">What guides me</h2>
+  <div class="strips">
+   <div class="stw rv"><div class="strip torn-all" style="--c:#e6c9b9"><h3 class="head">Human-centered</h3><p>I start from real people: their context, their limits, their day.</p></div></div>
+   <div class="stw rv"><div class="strip torn-all" style="--c:#d5dcc4"><h3 class="head">Inclusive</h3><p>Design that works for more people, not just the average user.</p></div></div>
+   <div class="stw rv"><div class="strip torn-all" style="--c:#ead7ae"><h3 class="head">Ethical by default</h3><p>Respect for people’s time, attention and privacy.</p></div></div>
+   <div class="stw rv"><div class="strip torn-all" style="--c:#cfdcd8"><h3 class="head">Clear and simple</h3><p>I remove what isn’t needed until the right path is obvious.</p></div></div>
+   <div class="stw rv"><div class="strip torn-all" style="--c:#ddd2c0"><h3 class="head">Collaborative</h3><p>I work closely with PMs and engineers, starting from the very first sketch.</p></div></div>
+   <div class="stw rv"><div class="strip torn-all" style="--c:#e6c9b9"><h3 class="head">Future-minded</h3><p>I keep the wider product strategy in view and design systems that still hold up as the product grows.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.view{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--paper);display:flex;align-items:center}
+.card{position:relative;z-index:2;max-width:600px;margin-left:max(6vw,18px);margin-right:18px;padding:clamp(28px,4vw,52px);background:color-mix(in srgb,var(--paper) 92%,transparent);box-shadow:0 30px 60px -30px #4a3c2580;border-radius:4px}
+.card h2{margin-bottom:22px}
+.card .btns{margin:28px 0 22px}
+.alt{display:flex;flex-wrap:wrap;gap:6px 22px}
+.alt a{font:500 16px var(--sans);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px}
+.alt a:hover{color:var(--moss)}
+.foot{margin-top:26px}
+@media(max-width:700px){.view{align-items:flex-start;padding-top:96px}.view .stage{opacity:.5}}
+</style>
+<section class="view torn" id="contact" aria-label="Contact">
+ <div class="stage">
+  <div class="lay"><img src="img/bg.webp" alt=""></div>
+  <div class="lay"><img src="img/ground.webp" alt=""></div>
+  <div class="lay trees"><div class="sw a"><div class="sw b"><img src="img/trees.webp" alt=""></div></div></div>
+  <div class="lay trunk"><div class="sw a"><img src="img/trunk.webp" alt=""></div></div>
+  <div class="lay branch"><div class="sw a"><div class="sw b"><img src="img/branch.webp" alt=""></div></div></div>
+ </div>
+ <div class="card rv">
+  <h2 class="disp">Let’s work together</h2>
+  <p>I’m looking for a full-time product design role. I’d love to hear what you’re building.</p>
+  <div class="btns"><a class="btn fill" href="mailto:dzenana@preljevic.ba">Email me</a><a class="btn" href="https://drive.google.com/file/d/1p4Lsl-8uRD3kIpWVoVNNfM-XE54GFa_h/view">View resume</a></div>
+  <div class="alt"><a href="https://www.linkedin.com/in/dzenanaps/">LinkedIn ↗</a><a href="https://www.behance.net/dzenanaps">Behance ↗</a><span class="small" style="align-self:center">dzenana@preljevic.ba</span></div>
+  <p class="small foot">© 2026 Dženana Preljević-Sadović</p>
+ </div>
+</section>
+</div>
+
+<style>
+/* case studies: type ladder  h1 .disp > stage name .stn > item .pn > .it > body > .small */
+.case{padding-top:clamp(100px,11vw,140px)}
+.back{font:500 15px var(--sans);color:var(--soft);text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.back:hover{color:var(--ink)}
+.case h1{margin:10px 0 18px}
+.lead{font-size:clamp(19px,1.6vw,22px);max-width:34em}
+.meta{display:flex;flex-wrap:wrap;gap:10px 36px;margin:24px 0 clamp(32px,4vw,48px);padding-top:20px;border-top:1px solid var(--line)}
+.meta b{display:block;font-weight:500;color:var(--ink)}
+.case .thumb{aspect-ratio:16/8}
+.case .ph{--pw:17%;top:10%}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:clamp(40px,5vw,64px) 0 clamp(56px,7vw,90px);background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.glance div{background:var(--paper);padding:24px 26px 26px}
+.glance h3{font:600 15px var(--sans);color:var(--soft);margin-bottom:8px}
+.glance p{margin:0}
+/* sticky process bar */
+.snav{position:sticky;top:68px;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+.snav-in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.snav-in::-webkit-scrollbar{display:none}
+.snav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 6px;border-radius:99px;font:500 15px var(--sans);text-decoration:none;color:var(--soft)}
+.snav a span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;border:1px solid var(--line);background:var(--paper)}
+.snav a:hover{color:var(--ink)}
+.snav a[aria-current]{background:var(--ink);color:var(--paper)}
+.snav a[aria-current] span{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.snav a.done span{background:var(--tint);border-color:var(--tint);color:var(--ink)}
+/* stages */
+.stg{padding-block:clamp(72px,9vw,120px);scroll-margin-top:120px}
+.bg-alt{background:var(--paper2)}
+.bg-tint{background:var(--tint2)}
+.sth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(36px,5vw,56px);padding-bottom:clamp(24px,3vw,32px);border-bottom:1px solid var(--line)}
+.step{font:600 14px var(--sans);color:var(--moss);margin:0 0 10px}
+.stn{font:400 clamp(46px,5.6vw,84px)/.95 var(--serif);letter-spacing:-.02em}
+.sts{font:italic 400 clamp(24px,2.4vw,34px)/1.2 var(--serif);margin:0;color:var(--soft);max-width:18em}
+.pn{font:400 clamp(26px,2.4vw,32px)/1.15 var(--serif);margin:4px 0 10px}
+.it{font:600 18px/1.35 var(--sans);margin:0 0 4px}
+.intro{max-width:40em;margin-bottom:clamp(28px,4vw,44px)}
+.two-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-bottom:clamp(28px,4vw,44px)}
+.two-text p{margin:0}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:start}
+.why{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.why b{font-weight:600}
+blockquote{margin:0}
+.big{font:italic 400 clamp(28px,3vw,44px)/1.2 var(--serif);max-width:24em}
+.q{font:italic 400 22px/1.35 var(--serif);margin-top:16px;color:var(--ink)}
+.hmw{margin-top:clamp(40px,5vw,64px);padding:clamp(28px,4vw,48px);border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.bg-paper .hmw{background:var(--paper2)}
+.hmw .small{margin-bottom:10px}
+/* research map */
+.map{display:grid;gap:16px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 80px minmax(0,1.15fr);align-items:center}
+.mrow .ins h3{font:400 clamp(24px,2.2vw,30px)/1.2 var(--serif);margin:4px 0 0}
+.lk{position:relative;height:0;margin-inline:14px;border-top:1.5px dashed var(--moss)}
+.lk::after{content:"";position:absolute;right:2px;top:-5.75px;width:10px;height:10px;border-top:1.5px solid var(--moss);border-right:1.5px solid var(--moss);transform:rotate(45deg)}
+.resp{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;padding:14px;border-radius:14px;background:var(--tint2);border:1px solid color-mix(in srgb,var(--tint) 70%,transparent)}
+.resp img{width:96px;height:132px;object-fit:cover;object-position:top;border-radius:12px;display:block;box-shadow:0 10px 18px -10px #4a3c2570}
+.rt{margin:2px 0 0;font-weight:500}
+/* affinity notes */
+.aff{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.aff .cl>.small{margin-bottom:14px}
+.nts{display:flex;flex-wrap:wrap;gap:14px}
+.ntw{flex:1 1 190px;display:flex;filter:drop-shadow(0 8px 10px #4a3c2526)}
+.nt{flex:1;margin:0;padding:22px 20px 24px;background:var(--c);clip-path:var(--cp);font:400 clamp(21px,1.8vw,25px)/1.2 var(--serif);transform:rotate(var(--r,0deg))}
+/* personas */
+.pp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.persona{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 26px;align-items:start;padding:clamp(22px,3vw,32px);border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.bg-paper .persona{background:color-mix(in srgb,var(--paper) 50%,#fff)}
+.persona p{margin:0}
+.av{width:80px;height:100px;border-radius:99px 99px 12px 12px;background:var(--tint);display:grid;place-items:center;font:400 44px var(--serif)}
+.gf{display:grid;gap:14px;margin-top:16px}
+.gf .small{margin-bottom:6px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-size:15px;line-height:1.35;padding:6px 12px;border-radius:99px;background:var(--tint2)}
+.chips.out li{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.pimg{align-items:center}
+.illo{margin:0}.illo img{display:block;width:100%;border-radius:14px}
+/* structure */
+.mvp{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.mvp li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;border-radius:12px;background:var(--paper2)}
+.mvp li>span,.ideas .num,.uflow li>span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:400 20px var(--serif);background:var(--tint)}
+.mvp p{margin:0}
+.tree{padding:clamp(22px,3vw,32px);border-radius:14px;background:var(--tint2);text-align:center}
+.tree .root{display:inline-block;font:400 28px var(--serif);padding:6px 22px;border-radius:99px;background:var(--paper);border:1px solid var(--line);position:relative}
+.tree .kids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:34px;position:relative}
+.tree .kids::before{content:"";position:absolute;left:12.5%;right:12.5%;top:-18px;height:1px;background:var(--moss);opacity:.5}
+.tree .kids>div{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left}
+.tree .kids>div::before{content:"";position:absolute;left:50%;top:-18px;height:18px;width:1px;background:var(--moss);opacity:.5}
+.tree b{display:block;text-align:center;font-weight:600;padding:8px 6px;border-radius:10px;background:var(--paper);border:1px solid var(--line);margin-bottom:4px}
+.tree span{font-size:14px;color:var(--soft);padding:4px 8px;border-radius:8px;background:color-mix(in srgb,var(--paper) 55%,transparent)}
+.fabline{margin-top:22px;font-size:15px;color:var(--soft);display:flex;align-items:center;justify-content:center;gap:10px}
+.fabline i{width:30px;height:30px;border-radius:10px;background:#3f6e9e;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:600}
+/* annotated wireframes */
+.anno{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.aphs{display:flex;gap:clamp(10px,2vw,22px);justify-content:center;align-items:flex-start}
+.aph{position:relative;margin:0;flex:1;max-width:240px}
+.aph:nth-child(2){margin-top:44px}
+.aph img{display:block;width:100%;filter:drop-shadow(0 16px 22px #4a3c2540)}
+.pin{position:absolute;translate:-50% -50%;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:600 14px var(--sans);box-shadow:0 0 0 4px color-mix(in srgb,var(--paper) 80%,transparent)}
+.pin.s{position:static;translate:none;flex:none;box-shadow:none}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.notes li{display:flex;gap:14px;align-items:flex-start}
+.notes p{margin:0;color:var(--soft)}
+.wideshot{margin:0 0 clamp(40px,5vw,64px)}
+.wideshot img{display:block;width:100%;border-radius:14px;box-shadow:0 20px 40px -24px #4a3c2560}
+.wideshot figcaption{margin-top:10px}
+/* ideate */
+.ideas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ideas>div{padding:22px;border-radius:14px;background:var(--paper2)}
+.ideas .num{margin-bottom:16px}
+.ideas p{margin:0;color:var(--soft)}
+.flows{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.flows>div{display:flex;flex-wrap:wrap;gap:6px 28px}
+.flows span{display:inline-flex;align-items:center;gap:10px;font:400 clamp(20px,1.8vw,24px)/1.2 var(--serif)}
+.flows span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--moss);flex:none}
+/* testing */
+.tasks{margin:20px 0 0;padding:0;list-style:none;counter-reset:t;display:grid;gap:10px}
+.tasks li{counter-increment:t;display:flex;gap:12px;align-items:center;font-weight:500}
+.tasks li::before{content:counter(t);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font:400 18px var(--serif);flex:none}
+.found{border-top:1px solid var(--line)}
+.fh,.fc{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.fh{padding:10px 0}
+.fc p{margin:0}
+.fc .ch{font-weight:500}
+.arr{color:var(--moss);text-align:center}
+.rounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.round{padding:clamp(22px,3vw,30px);border-radius:14px;background:var(--paper2)}
+.round .it{margin:6px 0 16px}
+.evo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.evo>div{padding:18px 18px 20px;border-radius:12px;background:var(--tint2);display:flex;flex-direction:column;gap:12px}
+.evo .b{align-self:flex-start;font:600 15px var(--sans);padding:10px 18px;border-radius:8px;background:#56645a;color:#fff}
+.evo>div:last-child{background:color-mix(in srgb,var(--tint) 70%,var(--paper))}
+.evo>div:last-child .b{background:#739a74}
+/* high fidelity */
+.feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(40px,5vw,64px)}
+.feature.flip .fimg{order:2}
+.fimg{display:flex;gap:18px;justify-content:center;padding:clamp(22px,3vw,40px);border-radius:16px;background:var(--tint2)}
+.fimg img{display:block;width:min(46%,250px);filter:drop-shadow(0 18px 24px #4a3c2545)}
+.fimg.wide{padding:0;overflow:hidden;background:none}.fimg.wide img{width:100%;filter:none;border-radius:16px}
+.feature p{margin:0 0 10px}
+.scr{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin-bottom:clamp(40px,5vw,60px)}
+.scr figure{margin:0}
+.scr img{display:block;width:100%;filter:drop-shadow(0 14px 20px #4a3c2540)}
+.scr figcaption{text-align:center;margin-top:10px}
+#selo .scr{--n:4}
+.split+.scr{margin-top:clamp(40px,5vw,64px)}
+.vs{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px clamp(28px,5vw,64px);align-items:end;padding:clamp(22px,3vw,32px);border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+.bg-paper .vs{background:var(--paper2)}
+.swatch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.swatch span{width:52px;height:52px;border-radius:12px;box-shadow:inset 0 0 0 1px #0001}
+.fonts{display:flex;flex-wrap:wrap;gap:12px 32px}
+.fname{font-size:clamp(22px,2vw,28px);line-height:1.15;font-weight:500;margin:4px 0 0}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:32px}
+.ticks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;border:1px solid var(--moss)}
+.ticks li.done::before{background:var(--moss) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.2l2.5 2.5 5.5-5.5' fill='none' stroke='%23fff' stroke-width='1.7'/%3E%3C/svg%3E")}
+.live.live-canvas{--lh:max(80vh,600px)}
+.live{--lh:920px;height:var(--lh);margin-top:clamp(40px,5vw,60px)}
+@media(min-width:761px){.live{--z:.8;width:calc(100% / var(--z));transform:scale(var(--z));transform-origin:0 0;margin-bottom:calc(var(--lh) * (var(--z) - 1))}}
+.liveopen{display:none}
+.liveopen{width:100%;grid-template-columns:72px minmax(0,1fr) 44px;gap:16px;align-items:center;padding:16px 16px 16px 20px;border:1px solid color-mix(in srgb,var(--tint) 80%,transparent);border-radius:18px;background:var(--tint2);color:var(--ink);text-align:left;font:inherit;cursor:pointer;box-shadow:0 20px 40px -26px #4a3c2580;transition:transform .25s}
+.liveopen:active{transform:scale(.98)}
+.lo-ph{display:block;padding:3px;background:#1d1c1a;border-radius:14px;transform:rotate(-5deg);box-shadow:0 12px 20px -10px #0007}
+.lo-ph img{display:block;width:100%;border-radius:11px}
+.lo-t{display:block;font:400 24px/1.1 var(--serif)}
+.lo-s{display:block;font-size:14px;line-height:1.4;color:var(--soft);margin-top:4px}
+.lo-go{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:18px;transition:transform .25s}
+.liveopen:hover .lo-go{transform:translateX(3px)}
+.liveclose{position:fixed;top:12px;right:max(5vw,18px);z-index:61;background:var(--paper)}
+@media(max-width:760px){.liveopen{display:grid;margin-top:clamp(40px,5vw,60px)}.live,.live.live-canvas{height:0!important;min-height:0;overflow:hidden;margin:0!important;transform:none;width:auto}.live>a{display:none}.live.full{position:fixed;inset:0;height:auto!important;width:auto;z-index:60;padding-top:74px;background:var(--paper);overflow:auto}}
+.live>a{display:grid;place-items:center;height:100%;min-height:200px;border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;font:400 var(--head)/1.2 var(--serif)}
+/* bodiq */
+.tablewrap{overflow-x:auto}
+.mx{width:100%;border-collapse:collapse;font-size:16px}
+.mx th,.mx td{padding:16px 10px;text-align:center;border-bottom:1px solid var(--line)}
+.mx th{font:600 14px var(--sans);color:var(--soft);vertical-align:bottom}
+.mx th:first-child,.mx td:first-child{text-align:left;padding-left:0}
+.mx td i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--soft)}
+.mx td i.y{background:var(--ink);border-color:var(--ink)}
+.mx tr.me td{background:var(--tint2);font-weight:600}
+.mx tr.me td:first-child{padding-left:12px;border-radius:8px 0 0 8px}.mx tr.me td:last-child{border-radius:0 8px 8px 0}
+.mx tr.me i.y{background:#4f5a36;border-color:#4f5a36}
+.uflow{list-style:none;margin:0 0 clamp(36px,5vw,56px);padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.uflow::before{content:"";position:absolute;left:18px;right:18px;top:18px;height:1px;background:var(--moss);opacity:.4}
+.uflow li{position:relative}
+.uflow li>span{position:relative;margin-bottom:14px;background:var(--tint)}
+.uflow b{display:block;font-weight:600}
+.uflow p{margin:2px 0 0}
+.trio{display:flex;justify-content:center;gap:clamp(14px,3vw,40px)}
+.trio img{width:min(28%,250px);display:block;filter:drop-shadow(0 18px 24px #0e131b40)}
+.trio img:nth-child(2){margin-top:40px}
+.wf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.wf>div{padding:clamp(24px,3vw,36px);border-radius:14px;background:var(--paper2)}
+.wf p{margin:0}
+.wf .it{margin:6px 0 10px;font:400 clamp(24px,2.2vw,30px)/1.2 var(--serif)}
+.gridv{margin-top:20px;padding:clamp(22px,3vw,32px);border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 36px -26px #4a3c2550;color:var(--ink)}
+.gridv .small{color:var(--muted)}
+.devs{display:flex;align-items:flex-end;gap:clamp(14px,3vw,40px);margin-top:20px}
+.dev{margin:0;flex:var(--f)}
+.dev .frm{position:relative;aspect-ratio:var(--ar);border:1.5px solid color-mix(in srgb,#405377 28%,transparent);border-radius:var(--rad,10px);background:#f7f5f1;overflow:hidden;container-type:inline-size}
+.dev .cols{position:absolute;inset:0;z-index:0;padding:0 var(--pad);display:grid;grid-template-columns:repeat(var(--c),1fr);gap:var(--g,6px);pointer-events:none}
+.dev i{background:color-mix(in srgb,#6d85b0 9%,transparent)}
+.dev .ui{position:absolute;inset:0;z-index:1;padding:0 var(--pad);display:flex;flex-direction:column;align-items:center}
+.dev .ui b{display:block}
+.dev .hdr{align-self:stretch;display:flex;align-items:center;justify-content:space-between;height:15cqw;margin-top:4cqw}
+.dev .ic{width:9cqw;height:9cqw;border-radius:50%;background:#dcdad4}
+.dev .lg{font:italic 800 8cqw/1 'Barlow Condensed',sans-serif;color:#9aa3b1;letter-spacing:.02em}
+.dev .car{flex:1;align-self:stretch;display:flex;align-items:center;justify-content:center;gap:4cqw}
+.dev .cd{position:relative;display:flex;flex-direction:column;gap:2.4cqw;width:72cqw;padding-bottom:5cqw;border-radius:6cqw;background:#ecebe7;box-shadow:0 1px 0 #d9d6cf;overflow:hidden}
+.dev .cd .im{height:70cqw;background:#d3d0c9}
+.dev .cd .tg{position:absolute;top:4cqw;left:4cqw;width:22cqw;height:6cqw;border-radius:4cqw;background:#c9ec85}
+.dev .cd .t1{margin:1cqw 5cqw 0;width:60%;height:5cqw;border-radius:2cqw;background:#9aa3b1}
+.dev .cd .t2{margin:0 5cqw;width:38%;height:3cqw;border-radius:2cqw;background:#c2c7cf}
+.dev .cps{display:flex;gap:2cqw;margin:1cqw 5cqw 0}.dev .cps b{width:14cqw;height:5cqw;border-radius:3cqw;border:1px solid #bfc4cc}
+.dev .cd.on{background:#e9e7e1;box-shadow:0 0 0 1px #b4f441}
+.dev .pill{display:flex;align-items:center;gap:3cqw;margin-bottom:9cqw;padding:3.5cqw 7cqw;border-radius:8cqw;background:#c9ec85;font:600 5.4cqw/1 var(--sans);color:#3a4a20;white-space:nowrap}
+.dev .pill b{width:5cqw;height:5cqw;border-radius:50%;border:1.2px solid #3a4a20}
+.dev .orb{width:12cqw;height:12cqw;margin-bottom:6cqw;border-radius:50%;border:2.4cqw dotted #b8e56a;opacity:.9}
+.dev .tab .hdr{height:10cqw;margin-top:3cqw}.dev .tab .ic{width:6cqw;height:6cqw}.dev .tab .lg{font-size:5.5cqw}
+.dev .tab .cd{width:30cqw;flex:none;border-radius:3.5cqw;gap:1.5cqw;padding-bottom:3cqw}.dev .tab .cd .im{height:38cqw}
+.dev .tab .cd .tg{top:2.5cqw;left:2.5cqw;width:11cqw;height:3.4cqw}.dev .tab .cd .t1{height:3cqw;margin:.6cqw 3cqw 0}.dev .tab .cd .t2{height:2cqw;margin:0 3cqw}
+.dev .tab .cps{margin:.6cqw 3cqw 0;gap:1.2cqw}.dev .tab .cps b{width:7cqw;height:3cqw}
+.dev .tab .cd.sd,.dev .desk .cd.sd{transform:scale(.86);opacity:.75}.dev .tab .orb{width:9cqw;height:9cqw;border-width:1.6cqw;margin-bottom:5cqw}
+.dev .desk .hdr{height:7cqw;margin-top:2cqw}.dev .desk .ic{width:3.2cqw;height:3.2cqw}.dev .desk .lg{font-size:3.2cqw}
+.dev .desk .car{gap:1.4cqw}.dev .desk .cd{width:14.5cqw;flex:none;border-radius:1.8cqw;gap:.8cqw;padding-bottom:1.6cqw}.dev .desk .cd .im{height:17cqw}
+.dev .desk .cd .tg{top:1.2cqw;left:1.2cqw;width:5.5cqw;height:1.7cqw}.dev .desk .cd .t1{height:1.5cqw;margin:.3cqw 1.5cqw 0}.dev .desk .cd .t2{height:1cqw;margin:0 1.5cqw}
+.dev .desk .cps{margin:.3cqw 1.5cqw 0;gap:.6cqw}.dev .desk .cps b{width:3.4cqw;height:1.5cqw}.dev .desk .cd.far{transform:scale(.76);opacity:.45}
+.dev .desk .arr{font:400 3cqw/1 var(--sans);color:#9aa3b1;width:3.6cqw;height:3.6cqw;border:1px solid #c2c7cf;border-radius:.6cqw;display:grid;place-items:center}
+.dev .desk .orb{width:5cqw;height:5cqw;border-width:.9cqw;margin-bottom:3cqw}
+.dev figcaption{margin-top:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.fig{margin:0}.fig img{display:block;width:100%;border-radius:12px}.fig figcaption{margin-top:10px}
+/* bodiq responsive demo: one screen reflowing as the device changes */
+.rdemo{margin:20px 0 0;padding:clamp(22px,3vw,32px);border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 36px -26px #4a3c2550;color:var(--ink)}
+.rdemo .small{color:var(--muted)}
+.rstage{height:440px;display:grid;place-items:center;margin-top:16px}
+.rdev{width:min(760px,100%);height:380px;padding:6px;border-radius:12px;background:#e4e1db;border:1px solid #d3cfc7;box-shadow:0 26px 44px -26px #4a3c2560;animation:rdev 12s cubic-bezier(.65,0,.3,1) infinite}
+@keyframes rdev{0%,25%,100%{width:min(200px,100%);height:400px;border-radius:28px}33%,58%{width:min(440px,100%);height:400px;border-radius:20px}66%,92%{width:min(760px,100%);height:380px;border-radius:12px}}
+.rscr{container-type:inline-size;height:100%;overflow:hidden;border-radius:inherit;background:#f7f5f1}
+.rapp{height:100%;display:flex;flex-direction:column;font-family:'Mulish',var(--sans)}
+.rtop{display:flex;align-items:center;justify-content:space-between;padding:18px 14px 6px}
+.rtop b{font:italic 800 19px/1 'Barlow Condensed',sans-serif;color:#8d97a6;letter-spacing:.02em}
+.ric{width:26px;height:26px;border-radius:50%;background:#dcd9d2}
+.rcar{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:10px}
+.rc{flex:none;width:72cqw;display:flex;flex-direction:column;gap:6px;padding-bottom:10px;border-radius:16px;background:#ebe8e2;overflow:hidden;transform:scale(.88);opacity:.55;transition:width .6s}
+.rc.on{transform:none;opacity:1;background:#efede8;box-shadow:0 0 0 1.5px #b4f441,0 10px 22px -14px #4a3c2580}
+.rc.far{transform:scale(.78);opacity:.35}
+.rim{position:relative;aspect-ratio:4/3.4;background:#d6d3cc}
+.rim em{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:99px;background:#c9ec85;color:#3a4a20;font:700 9px/1.2 Mulish,var(--sans);font-style:normal;text-transform:uppercase;letter-spacing:.04em}
+.rc b{margin:2px 10px 0;font:italic 500 15px/1.1 'Barlow Semi Condensed',sans-serif;color:#5d6675;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl{margin:0 10px;width:46%;height:6px;border-radius:3px;background:#cfd3da}
+.rch{display:flex;gap:5px;margin:2px 10px 0}.rch i{width:26px;height:11px;border-radius:6px;border:1px solid #c3c8d0}
+.rarr{display:none;flex:none;width:24px;height:24px;border:1px solid #c3c8d0;border-radius:6px;place-items:center;color:#8d97a6;font:400 15px/1 var(--sans)}
+.rbot{display:flex;justify-content:center;padding:8px 0 22px}
+.rchat{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:99px;background:#c9ec85;color:#3a4a20;font:700 11px/1 Mulish,var(--sans);text-transform:uppercase;letter-spacing:.05em}
+.rchat i{width:12px;height:12px;border-radius:50%;border:1.5px solid #3a4a20}
+.rorb{display:none;width:40px;height:40px;border-radius:50%;border:7px dotted #b8e56a}
+@container (min-width:360px){.rc{width:31cqw}.rchat{display:none}.rorb{display:block}.rbot{padding-bottom:26px}}
+@container (min-width:560px){.rtop{padding:16px 22px 4px}.rtop .ric:first-child{display:none}.rtop b{font-size:21px}.rcar{gap:12px}.rc{width:17cqw;border-radius:12px}.rc b{font-size:13px}.rarr{display:grid}.rorb{width:34px;height:34px;border-width:6px}}
+.rlabels{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;margin-top:6px;font:600 15px var(--sans)}
+.rlabels span{color:#a3abb7;animation:12s infinite}
+.rlabels span:nth-child(1){animation-name:rl1}.rlabels span:nth-child(2){animation-name:rl2}.rlabels span:nth-child(3){animation-name:rl3}
+@keyframes rl1{0%,28%,96%,100%{color:var(--ink)}31%,93%{color:#a3abb7}}
+@keyframes rl2{0%,30%,62%,100%{color:#a3abb7}33%,58%{color:var(--ink)}}
+@keyframes rl3{0%,63%,96%,100%{color:#a3abb7}66%,92%{color:var(--ink)}}
+/* ending */
+.outcome{margin-top:clamp(64px,8vw,100px);padding:clamp(32px,5vw,64px);border-radius:16px;background:var(--ink);color:var(--paper)}
+.outcome .small{color:color-mix(in srgb,var(--paper) 70%,transparent);margin-bottom:12px}
+.outcome .big{font-style:normal}
+.next{margin:clamp(56px,7vw,90px) 0 clamp(60px,8vw,100px);padding-top:clamp(36px,5vw,56px);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;text-decoration:none}
+.next:hover .disp{color:var(--moss)}
+@media(max-width:960px){.anno,.feature,.split{grid-template-columns:minmax(0,1fr)}.feature.flip .fimg{order:0}.ideas{grid-template-columns:repeat(2,minmax(0,1fr))}.scr,#selo .scr{--n:3}.live{--lh:880px}.tree .kids{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.tree .kids::before,.tree .kids>div::before{display:none}}
+@media(max-width:820px){.sth{grid-template-columns:minmax(0,1fr);align-items:start}.glance,.pp,.rounds,.wf,.two-text,.aff,.vs{grid-template-columns:minmax(0,1fr)}.map{gap:0}.mrow{grid-template-columns:minmax(0,1fr);padding-block:32px;border-top:1px solid var(--line)}.mrow:first-child{border-top:0;padding-top:4px}.mrow:last-child{padding-bottom:0}.mrow .ins h3{font-size:28px;line-height:1.15}.lk{width:0;height:36px;border-top:0;border-left:1.5px dashed var(--moss);margin:14px 0 12px 62px}.lk::after{right:auto;top:auto;left:-6.5px;bottom:1px;width:10px;height:10px;border:0;border-right:1.5px solid var(--moss);border-bottom:1.5px solid var(--moss);transform:rotate(45deg)}.evo{grid-template-columns:repeat(2,minmax(0,1fr))}.uflow{grid-template-columns:minmax(0,1fr);gap:16px}.uflow::before{left:18px;right:auto;top:18px;bottom:18px;width:1px;height:auto}.uflow li{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px}.uflow li>span{grid-row:span 2;margin:0}.case .thumb{aspect-ratio:4/3}.case .ph{--pw:27%;top:12%}.snav{top:64px}}
+@media(max-width:560px){.persona{grid-template-columns:minmax(0,1fr)}.av{width:64px;height:80px;font-size:36px}.fh{display:none}.fc{grid-template-columns:minmax(0,1fr);gap:4px}.fc .arr{display:none}.fc .ch{color:var(--moss)}.scr,#selo .scr{--n:2}.ideas,.pair{grid-template-columns:minmax(0,1fr)}.aph{max-width:160px}.pin{width:24px;height:24px;font-size:12px}.mx{font-size:14px}.mx th{font-size:12px}}
+
+/* process artefacts */
+.proc{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:center;margin:0 0 clamp(36px,5vw,56px)}
+.proc.wide1{grid-template-columns:minmax(0,1.35fr) 56px minmax(0,1fr)}
+.proc figure{margin:0;padding:12px;border-radius:14px;background:#fff;box-shadow:0 18px 36px -22px #4a3c2560;border:1px solid var(--line)}
+.proc img{display:block;width:100%;border-radius:8px}
+.proc figcaption{margin-top:12px;padding:0 4px}
+.proc figcaption b{display:block;font-weight:600;color:var(--ink)}
+.proc .to{display:grid;place-items:center;color:var(--moss)}
+.proc .to svg{width:34px;height:34px}
+.subh{font:400 clamp(26px,2.4vw,32px)/1.15 var(--serif);margin:0 0 18px}
+@media(max-width:820px){.proc,.proc.wide1{grid-template-columns:minmax(0,1fr)}.proc .to{height:48px}.proc .to svg{transform:rotate(90deg)}}
+
+.fig2{margin:0;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 36px -24px #4a3c2560}
+.fig2 img{display:block;width:100%;border-radius:8px}
+.fig2 figcaption{margin-top:12px;padding:0 4px}.fig2 figcaption b{display:block;font-weight:600;color:var(--ink)}
+.fig2.wide{margin-top:clamp(28px,4vw,44px)}.down+.fig2.wide{margin-top:0}.fig2.wide+.down{margin-top:6px}
+.down{display:grid;place-items:center;color:var(--moss);height:56px}.down svg{width:34px;height:34px}
+#aura-midfi .fig2.wide:first-of-type{margin-top:0}
+.wfnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,44px)}
+.wfnotes>div{padding:20px 22px;border-radius:14px;background:var(--paper)}
+.wfnotes p{margin:4px 0 0}
+.tt{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px);align-items:start;margin-bottom:clamp(28px,4vw,44px)}.tt p{margin:0}.tt .tasks{margin:0}
+.bagrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(28px,5vw,72px)}
+.ba{margin:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:center;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.ba img{display:block;width:100%;border-radius:8px}
+.ba figcaption p{margin:0 0 10px}.ba figcaption .small{margin:0 0 2px}
+.ba .ch{font-weight:500;color:var(--moss)}
+@media(max-width:1100px){.bagrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.wfnotes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ba{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="cases">
+<article class="case" id="aura" hidden style="--tint:#cfdcd8;--tint2:#e3ebe8">
+  <div class="wrap">
+   <a class="back" href="#work">← All work</a>
+   <h1 class="disp">Aura</h1>
+   <p class="lead">A calm companion for quitting smoking, built around gentle guidance instead of guilt.</p>
+   <div class="meta"><span class="small">Role<b>End-to-end product design</b></span><span class="small">Timeline<b>Dec 2024 – May 2025</b></span><span class="small">Methods<b>Interviews, card sort, usability tests</b></span><span class="small">Tools<b>Figma, FigJam, Claude, Lyssna</b></span><span class="small">Platform<b>Mobile and desktop</b></span></div>
+   <div class="thumb" style="--tb:linear-gradient(170deg,#f6dccb 0%,#f4f0e8 50%,#d3e0ea 100%)">
+    <svg class="dec" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke-width="30"><path d="M300 820V620a500 500 0 0 1 1000 0v200" stroke="#3f6e9e" opacity=".16"/><path d="M380 820V620a420 420 0 0 1 840 0v200" stroke="#d9714a" opacity=".3"/><path d="M460 820V620a340 340 0 0 1 680 0v200" stroke="#3f6e9e" opacity=".26"/></g></svg>
+    <div class="ph l"><img src="img/n_aura_welcome.webp?v=4" alt="Aura welcome screen"></div>
+    <div class="ph m"><img src="img/n_aura_home-grad.webp?v=4" alt="Aura home while quitting gradually"></div>
+    <div class="ph r"><img src="img/n_aura_journey.webp?v=4" alt="Aura journey screen"></div>
+   </div>
+   <div class="glance rv"><div><h3>The problem</h3><p>People trying to quit need emotional and practical support. Willpower alone isn’t enough to make the change last.</p></div><div><h3>What I did</h3><p>Interviews, a card sort, mid-fidelity wireframes and usability testing, then a full high-fidelity design.</p></div><div><h3>The result</h3><p>A calm, self-guided app for logging feelings, tracking progress and finding support, with a clickable prototype.</p></div></div>
+  </div><nav class="snav" aria-label="Process steps"><div class="wrap snav-in"><a href="#aura-research" data-s="research"><span>1</span>Research</a><a href="#aura-define" data-s="define"><span>2</span>Define</a><a href="#aura-structure" data-s="structure"><span>3</span>Structure</a><a href="#aura-midfi" data-s="midfi"><span>4</span>Wireframes</a><a href="#aura-testing" data-s="testing"><span>5</span>Testing</a><a href="#aura-hifi" data-s="hifi"><span>6</span>High fidelity</a></div></nav>
+  <section class="stg bg-paper" id="aura-research" data-stage="research">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 1 of 6</p><h2 class="stn">Research</h2></div>
+     <p class="sts">What smoking really does for people</p>
+    </header>
+
+    <div class="two-text rv"><p>My hunch was that people who want to quit struggle most with motivation and managing emotions. I interviewed three people who had quit for a long time and two who had relapsed, and reviewed the quitting apps they already knew.</p><p>Three things kept coming up, and each one shaped the design.</p></div>
+    <div class="map">
+     <div class="mrow rv"><div class="ins"><p class="small">What I heard</p><h3 class="it">It’s emotional relief, not only a habit</h3></div><span class="lk" aria-hidden="true"></span><div class="resp"><img src="img/n_aura_learn.webp?v=4" alt=""><div><p class="small">How the design answers it</p><p class="rt">Breathing and meditation one tap away, for the moment a craving hits</p></div></div></div>
+     <div class="mrow rv"><div class="ins"><p class="small">What I heard</p><h3 class="it">Cigarettes give the day its structure</h3></div><span class="lk" aria-hidden="true"></span><div class="resp"><img src="img/n_aura_journey.webp?v=4" alt=""><div><p class="small">How the design answers it</p><p class="rt">A journey view that shows when cravings come, so people can spot the moments cigarettes filled and plan something new for them</p></div></div></div>
+     <div class="mrow rv"><div class="ins"><p class="small">What I heard</p><h3 class="it">They’d rather help themselves than turn to a professional</h3></div><span class="lk" aria-hidden="true"></span><div class="resp"><img src="img/n_aura_entry.webp?v=4" alt=""><div><p class="small">How the design answers it</p><p class="rt">Self-guided tools: private logging of mood, triggers and cravings, with no one to answer to</p></div></div></div>
+    </div>
+   </div>
+  </section>
+  <section class="stg bg-alt" id="aura-define" data-stage="define">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 2 of 6</p><h2 class="stn">Define</h2></div>
+     <p class="sts">Two people, one question</p>
+    </header>
+
+    <div class="pp">
+     <div class="persona rv"><div class="av" aria-hidden="true">M</div><div><h3 class="pn">Mark, 39, project manager</h3><p>Quit once, then relapsed after a couple of years.</p><div class="gf"><div><p class="small">Wants</p><ul class="chips"><li>To be a role model for his two kids</li><li>Control back</li><li>Healthier ways to cope with stress</li></ul></div><div><p class="small">Struggles with</p><ul class="chips out"><li>A high-stress job</li><li>Smoking all around him</li></ul></div></div></div></div>
+     <div class="persona rv"><div class="av" aria-hidden="true">A</div><div><h3 class="pn">Ana, 27, marketing specialist</h3><p>Ready to quit and looking for support.</p><div class="gf"><div><p class="small">Wants</p><ul class="chips"><li>Strategies for cravings</li><li>Support along the way</li><li>To see the health benefits</li></ul></div><div><p class="small">Struggles with</p><ul class="chips out"><li>Cravings she doesn’t know how to handle</li><li>Not seeing what quitting is doing for her</li></ul></div></div></div></div>
+    </div>
+    <div class="hmw rv"><p class="small">The question</p><blockquote class="big">How might we help people feel supported, understood and in control as they work toward a smoke-free life?</blockquote></div>
+   </div>
+  </section>
+  <section class="stg bg-paper" id="aura-structure" data-stage="structure">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 3 of 6</p><h2 class="stn">Structure</h2></div>
+     <p class="sts">Small, repeatable actions</p>
+    </header>
+
+    <div class="split">
+     <div class="rv"><p>I kept the first version to three things people would come back to every day. A card sort with seven people then showed me how they expect those things to be grouped and named.</p>
+      <ol class="mvp"><li><span>1</span><div><h3 class="it">Onboarding and dashboard</h3><p class="small">Set a reason, see progress at a glance</p></div></li><li><span>2</span><div><h3 class="it">Logging emotions and behaviour</h3><p class="small">Quick check-ins, from anywhere</p></div></li><li><span>3</span><div><h3 class="it">Support and exercises</h3><p class="small">Breathing, meditation and short reads</p></div></li></ol>
+     </div>
+     <figure class="fig2 card rv"><img src="img/aura_cardsort_red.webp" alt="Card sort results: how seven people grouped 29 cards into categories such as tracking, progress, help and settings" loading="lazy"><figcaption class="small"><b>Card sort with seven people</b>The darker the cell, the more people put that card in that group.</figcaption></figure>
+    </div>
+    <figure class="fig2 wide rv"><img src="img/aura_sitemap_w.webp" alt="Sitemap: Home branches into Help, Settings, Educational material, Community, Tracking health and Dashboard, each with its own pages" loading="lazy"><figcaption class="small"><b>The sitemap that came out of it</b>Six groups under Home, with tracking linking straight to the educational material.</figcaption></figure>
+    <figure class="fig2 wide rv"><img src="img/aura_flow_w.webp" alt="User flow: open the app, log a craving, answer a few questions, get suggested coping mechanisms, complete an exercise" loading="lazy"><figcaption class="small"><b>Core flow: from a craving to a coping exercise</b>A few quick questions, then a suggestion for something to do instead.</figcaption></figure>
+   </div>
+  </section>
+  <section class="stg bg-tint" id="aura-midfi" data-stage="midfi">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 4 of 6</p><h2 class="stn">Wireframes</h2></div>
+     <p class="sts">From sketch to structure</p>
+    </header>
+<figure class="fig2 wide rv"><img src="img/aura_lofi.webp" alt="Low-fidelity wireframes: splash screen, onboarding questions, sign up, choosing a goal and plan, personalisation, dashboard" loading="lazy"><figcaption class="small"><b>Low fidelity</b>The onboarding path, from splash screen to dashboard.</figcaption></figure><span class="down" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5v22M10 20l7 7 7-7"/></svg></span><figure class="fig2 wide rv"><img src="img/aura_midfi.webp" alt="Mid-fidelity wireframes: home, logging form, suggested activity, exercise player, rating and the learn library" loading="lazy"><figcaption class="small"><b>Mid fidelity</b>Home, logging, exercises and the learn library take shape.</figcaption></figure><div class="wfnotes rv"><div><h3 class="it">Lead with the person’s reason</h3><p class="small">Days smoke-free sit next to the user’s own reason for quitting, so motivation stays personal.</p></div><div><h3 class="it">Log from anywhere</h3><p class="small">Checking in is one tap away on every screen.</p></div><div><h3 class="it">Help in the moment</h3><p class="small">A suggested exercise is ready when a craving hits.</p></div></div>
+   </div>
+  </section>
+  <section class="stg bg-paper" id="aura-testing" data-stage="testing">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 5 of 6</p><h2 class="stn">Usability testing</h2></div>
+     <p class="sts">Where people got stuck</p>
+    </header>
+
+    <div class="split tt"><p class="rv">Seven people worked through three tasks in a clickable prototype. Each problem they hit led to one focused change.</p><ol class="tasks rv"><li>Log how you feel right now</li><li>Check your progress</li><li>Find support for a craving</li></ol></div>
+    <div class="bagrid"><figure class="ba rv"><img src="img/aura_u1.webp" alt="Before: a large Check in button above the tab bar. After: an Add entry tab in the middle of the navigation" loading="lazy"><figcaption><p class="small">What testing showed</p><p>The main check-in button wasn’t clear</p><p class="small">What I changed</p><p class="ch">Logging moved into the navigation as a clear “Add entry” tab</p></figcaption></figure><figure class="ba rv"><img src="img/aura_u4.webp" alt="Before: a slip-up message sends people to a resources page. After: a supportive prompt asks if they want suggested activities" loading="lazy"><figcaption><p class="small">What testing showed</p><p>Paths after logging were confusing</p><p class="small">What I changed</p><p class="ch">After a slip-up, a supportive prompt offers activities right where you are</p></figcaption></figure><figure class="ba rv"><img src="img/aura_u2.webp" alt="Before and after of the health progress card, with a new note explaining the estimate" loading="lazy"><figcaption><p class="small">What testing showed</p><p>It was unclear where data came from</p><p class="small">What I changed</p><p class="ch">A short note explains the estimate and how to connect a health kit</p></figcaption></figure><figure class="ba rv"><img src="img/aura_u3.webp" alt="Before and after of an onboarding question, now saying select one or more" loading="lazy"><figcaption><p class="small">What testing showed</p><p>Some form interactions weren’t obvious</p><p class="small">What I changed</p><p class="ch">Questions now say when you can choose more than one answer</p></figcaption></figure></div>
+   </div>
+  </section>
+  <section class="stg bg-alt" id="aura-hifi" data-stage="hifi">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 6 of 6</p><h2 class="stn">High-fidelity design</h2></div>
+     <p class="sts">Calm, warm and easy to trust</p>
+    </header>
+
+    <p class="intro rv">The high-fidelity design carries everything I learned into a dawn-sky palette, flat illustrations and an arched logo mark, a quiet symbol of a new start.</p>
+    <div class="feature rv">
+     <div class="fimg"><img src="img/n_aura_home-now.webp?v=4" alt="Quitting all at once: days smoke-free"><img src="img/n_aura_home-grad.webp?v=4" alt="Quitting gradually: cigarettes left today"></div>
+     <div><p class="small">Key decision</p><h3 class="pn">Two ways to quit</h3><p>Stop at once, or cut down with a daily limit that tapers toward a goal date. Home adapts to the path you choose.</p><p class="why"><b>Why:</b> cigarettes were woven into people’s routines. Easing off gives a path that doesn’t demand everything on day one.</p></div>
+    </div>
+    <div class="scr rv"><figure><img src="img/n_aura_welcome.webp?v=4" alt="Welcome"><figcaption class="small">Welcome</figcaption></figure><figure><img src="img/n_aura_q1.webp?v=4" alt="Your reasons"><figcaption class="small">Your reasons</figcaption></figure><figure><img src="img/n_aura_entry.webp?v=4" alt="Log a craving"><figcaption class="small">Log a craving</figcaption></figure><figure><img src="img/n_aura_learn.webp?v=4" alt="Exercises"><figcaption class="small">Exercises</figcaption></figure><figure><img src="img/n_aura_journey.webp?v=4" alt="My journey"><figcaption class="small">My journey</figcaption></figure><figure><img src="img/n_aura_community.webp?v=4" alt="Community"><figcaption class="small">Community</figcaption></figure></div>
+    <div class="vs rv"><div><p class="small">Colour</p><div class="swatch"><span style="background:#2B4F78" title="#2B4F78"></span><span style="background:#3F6E9E" title="#3F6E9E"></span><span style="background:#9DC0E4" title="#9DC0E4"></span><span style="background:#DCE4EA" title="#DCE4EA"></span><span style="background:#F4F0E8" title="#F4F0E8"></span><span style="background:#F6DCCB" title="#F6DCCB"></span><span style="background:#D9714A" title="#D9714A"></span><span style="background:#18212E" title="#18212E"></span></div></div><div class="fonts"><div class="font"><p class="small">Headings</p><p class="fname" style="font-family:'Outfit',var(--sans)">Outfit</p></div><div class="font"><p class="small">Body</p><p class="fname" style="font-family:'Inter',var(--sans)">Inter</p></div></div></div>
+    <div class="live" data-embed="prototypes/aura/" title="Aura prototype"></div>
+   </div>
+  </section>
+  <div class="wrap">
+   <div class="outcome rv"><p class="small">The outcome</p><blockquote class="big">Aura treats quitting as a supported journey, not a test of willpower.</blockquote></div>
+   <a class="next" href="#selo"><span class="small">Next case study</span><span class="disp">Selo →</span></a>
+  </div>
+</article>
+
+<article class="case" id="selo" hidden style="--tint:#c9d9c4;--tint2:#e4ece0">
+  <div class="wrap">
+   <a class="back" href="#work">← All work</a>
+   <h1 class="disp">Selo</h1>
+   <p class="lead">A marketplace where parents buy, sell and give away pre-loved kids’ clothes, toys and gear.</p>
+   <div class="meta"><span class="small">Role<b>Research, product and interaction design, testing</b></span><span class="small">Timeline<b>Oct – Dec 2023</b></span><span class="small">Methods<b>Interviews, competitive analysis, Crazy 8s, usability tests</b></span><span class="small">Tools<b>Figma, FigJam, Maze, Claude</b></span><span class="small">Platform<b>Mobile</b></span></div>
+   <div class="thumb" style="--tb:#f9f0d6">
+    <svg class="dec" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M300 520c60-200 420-280 640-200s420 20 460 160-120 260-480 250-680-40-620-210z" fill="#b8d0b8" opacity=".75"/><circle cx="1260" cy="190" r="120" fill="#fce3a6"/></svg>
+    <div class="ph l"><img src="img/n_selo_welcome.webp?v=4" alt="Selo welcome screen"></div>
+    <div class="ph m"><img src="img/n_selo_home.webp?v=4" alt="Selo home"></div>
+    <div class="ph r"><img src="img/n_selo_item.webp?v=4" alt="Selo item page"></div>
+   </div>
+   <div class="glance rv"><div><h3>The problem</h3><p>Hand-me-downs dry up and parent groups are too noisy, so busy parents end up buying new.</p></div><div><h3>What I did</h3><p>Interviews, competitive analysis, Crazy 8s, mid-fidelity wireframes and two rounds of testing in Maze.</p></div><div><h3>The result</h3><p>A calm marketplace with filters that grow with each child, taken all the way to a high-fidelity prototype.</p></div></div>
+  </div><nav class="snav" aria-label="Process steps"><div class="wrap snav-in"><a href="#selo-research" data-s="research"><span>1</span>Research</a><a href="#selo-define" data-s="define"><span>2</span>Define</a><a href="#selo-ideate" data-s="ideate"><span>3</span>Ideate</a><a href="#selo-midfi" data-s="midfi"><span>4</span>Mid-fidelity</a><a href="#selo-testing" data-s="testing"><span>5</span>Testing</a><a href="#selo-hifi" data-s="hifi"><span>6</span>High fidelity</a></div></nav>
+  <section class="stg bg-paper" id="selo-research" data-stage="research">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 1 of 6</p><h2 class="stn">Research</h2></div>
+     <p class="sts">What parents told me</p>
+    </header>
+
+    <div class="two-text rv"><p>I interviewed parents of young children about how they buy, pass on and get rid of baby things, and looked at how existing marketplaces and parent groups handle it.</p><p>Then I sorted what I heard into what parents do and what they care about.</p></div>
+    <div class="proc rv wide1"><figure><img src="img/selo_interviews.webp" alt="Interview notes for three parents, each with a short profile and colour-coded insight notes" loading="lazy"><figcaption class="small"><b>Interview notes</b>Each conversation captured as insights, one colour per parent.</figcaption></figure><span class="to" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h22M20 10l7 7-7 7"/></svg></span><figure><img src="img/selo_affinity.webp" alt="Affinity map grouping the insight notes into themes such as hand-me-downs slowing down and price being important" loading="lazy"><figcaption class="small"><b>Affinity map</b>Notes from all three regrouped into shared themes.</figcaption></figure></div>
+    <h3 class="subh rv">What came out of it</h3>
+    <div class="aff">
+     <div class="cl rv"><p class="small">What they do</p><div class="nts"><div class="ntw"><p class="nt torn-all" style="--c:#d5dcc4;--r:-1.5deg">Hand-me-downs dry up after the first year</p></div><div class="ntw"><p class="nt torn-all" style="--c:#d5dcc4;--r:1deg">Outgrown clothes get given away just to declutter</p></div><div class="ntw"><p class="nt torn-all" style="--c:#d5dcc4;--r:-.5deg">Mom groups are too noisy to buy from</p></div><div class="ntw"><p class="nt torn-all" style="--c:#d5dcc4;--r:1.5deg">Organising exchanges takes time and energy</p></div></div></div>
+     <div class="cl rv"><p class="small">What they care about</p><div class="nts"><div class="ntw"><p class="nt torn-all" style="--c:#ecdcae;--r:-1.5deg">Materials and quality matter most</p></div><div class="ntw"><p class="nt torn-all" style="--c:#ecdcae;--r:1deg">Price matters, especially for speciality items</p></div><div class="ntw"><p class="nt torn-all" style="--c:#ecdcae;--r:-.5deg">Happy to buy second-hand to be more sustainable</p></div></div></div>
+    </div>
+   </div>
+  </section>
+  <section class="stg bg-alt" id="selo-define" data-stage="define">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 2 of 6</p><h2 class="stn">Define</h2></div>
+     <p class="sts">Designing for Ema</p>
+    </header>
+
+    <div class="split pimg">
+     <div class="persona rv"><div class="av" aria-hidden="true">E</div><div><h3 class="pn">Ema, 35, lawyer and mum of two toddlers</h3><p>Cares about sustainability, but short on time she ends up buying new.</p><div class="gf"><div><p class="small">Wants</p><ul class="chips"><li>To shop more sustainably</li><li>To save time and money</li><li>The right size at the right age</li></ul></div><div><p class="small">Struggles with</p><ul class="chips out"><li>Noisy, draining mom groups</li><li>No time to organise exchanges</li></ul></div></div><blockquote class="q">“I end up going down the easier, more consumerist route of ordering new things online.”</blockquote></div></div>
+     <figure class="illo rv"><img src="img/ill-parent.webp" alt="Illustration of a parent with a baby, greeting a child pushing a toy cart"></figure>
+    </div>
+    <div class="hmw rv"><p class="small">The question</p><blockquote class="big">How might we help parents sell, gift or find pre-loved baby and toddler items without the noise?</blockquote></div>
+   </div>
+  </section>
+  <section class="stg bg-paper" id="selo-ideate" data-stage="ideate">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 3 of 6</p><h2 class="stn">Ideate</h2></div>
+     <p class="sts">From eight sketches to four ideas</p>
+    </header>
+
+    <p class="intro rv">I sketched with Crazy 8s, sorted features into must, should, could and won’t, and kept four ideas that set Selo apart from the noisy groups.</p>
+    <div class="proc rv "><figure><img src="img/selo_crazy8.webp" alt="Hand-drawn Crazy 8s sketches of onboarding by child age, matching, filters and batch listing" loading="lazy"><figcaption class="small"><b>Crazy 8s</b>Eight quick sketches of how parents might find, filter and pass things on.</figcaption></figure><span class="to" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h22M20 10l7 7-7 7"/></svg></span><figure><img src="img/selo_matrix.webp" alt="Impact versus effort matrix with sticky notes sorted into must, should, could and won’t" loading="lazy"><figcaption class="small"><b>Impact vs effort</b>Every idea placed by impact and effort, sorting it into must, should, could or won’t.</figcaption></figure></div>
+    <h3 class="subh rv">Four ideas that made the cut</h3>
+    <div class="ideas">
+     <div class="rv"><span class="num">1</span><h3 class="it">Personal from the first tap</h3><p>Onboarding asks whether you’re selling, shopping or both.</p></div>
+     <div class="rv"><span class="num">2</span><h3 class="it">Filters that grow with the child</h3><p>A profile per child sets sizes as they grow.</p></div>
+     <div class="rv"><span class="num">3</span><h3 class="it">Hide what you won’t buy</h3><p>Every hide teaches the app your taste.</p></div>
+     <div class="rv"><span class="num">4</span><h3 class="it">List in batches</h3><p>Pass on a whole bag of outgrown clothes at once.</p></div>
+    </div>
+    <div class="flows rv"><p class="small">Three core flows</p><div><span>Sign-up and onboarding</span><span>Browsing and buying</span><span>Posting a listing</span></div></div>
+   </div>
+  </section>
+  <section class="stg bg-tint" id="selo-midfi" data-stage="midfi">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 4 of 6</p><h2 class="stn">Mid-fidelity wireframes</h2></div>
+     <p class="sts">Ask why they came, then cut the noise</p>
+    </header>
+
+    <figure class="wideshot rv"><img src="img/s_screens.webp" alt="Mid-fidelity onboarding: welcome, create account, spread the joy, why are you here, and the clothes feed"><figcaption class="small">Onboarding asks whether you’re selling, shopping or both, then shapes home around the answer.</figcaption></figure>
+    <div class="anno rv"><div class="aphs"><figure class="aph"><img src="img/o_s1.webp" alt="Mid-fidelity home"><span class="pin" style="left:45%;top:21%">1</span><span class="pin" style="left:50%;top:39%">2</span></figure><figure class="aph"><img src="img/o_s3.webp" alt="Mid-fidelity item page"><span class="pin" style="left:74%;top:62%">3</span><span class="pin" style="left:50%;top:69%">4</span><span class="pin" style="left:88%;top:80%">5</span></figure></div><ol class="notes"><li><span class="pin s">1</span><div><h3 class="it">Shopping for each child</h3><p>Switch between children, and sizes and preferences follow.</p></div></li><li><span class="pin s">2</span><div><h3 class="it">Categories up front</h3><p>Quick ways into clothes, shoes and toys.</p></div></li><li><span class="pin s">3</span><div><h3 class="it">Hide what you won’t buy</h3><p>One tap removes an item and tunes the feed.</p></div></li><li><span class="pin s">4</span><div><h3 class="it">One clear next step</h3><p>The main button went through four versions in testing.</p></div></li><li><span class="pin s">5</span><div><h3 class="it">The details parents asked for</h3><p>Size, condition, brand and location in one place.</p></div></li></ol></div>
+   </div>
+  </section>
+  <section class="stg bg-paper" id="selo-testing" data-stage="testing">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 5 of 6</p><h2 class="stn">Usability testing</h2></div>
+     <p class="sts">What two rounds in Maze changed</p>
+    </header>
+
+    <div class="rounds">
+     <div class="round rv"><p class="small">Round 1</p><h3 class="it">Sign up, buy the pink floral set, hide an irrelevant item</h3><ul class="chips out"><li>Added a Continue button to onboarding</li><li>“Request” became “Order”</li><li>Removed distracting categories</li><li>Redesigned liking and hiding, which clashed with photo carousels</li></ul></div>
+     <div class="round rv"><p class="small">Round 2</p><h3 class="it">The same tasks, plus giving away clothes as a batch</h3><ul class="chips out"><li>“Order” became “Contact”</li><li>Brought categories back</li><li>Condition and location in the preview</li><li>Labelled the hide icon</li></ul></div>
+    </div>
+    <div class="evo rv">
+     <div><span class="small">First draft</span><span class="b">Request</span><span class="small">People didn’t know what it would do.</span></div>
+     <div><span class="small">After round 1</span><span class="b">Order</span><span class="small">Clearer, but no room to ask or negotiate.</span></div>
+     <div><span class="small">After round 2</span><span class="b">Contact</span><span class="small">People could ask questions and agree a price.</span></div>
+     <div><span class="small">High fidelity</span><span class="b">Message · Buy now</span><span class="small">Both paths, now that checkout exists.</span></div>
+    </div>
+    <h3 class="subh rv" style="margin-top:clamp(36px,5vw,56px)">What one word taught me</h3>
+    <div class="two-text rv"><p>The button’s label shaped the whole experience. “Request” was vague, so people hesitated: they couldn’t predict what would happen when they tapped it. “Order” was clearer, but it promised a finished purchase. That isn’t how second-hand deals work, where parents want to ask questions and agree a price first.</p><p>“Contact” matched that reality, and people moved forward with confidence. The lesson I take into every project is that a call to action is a promise about what happens next, and it has to fit how people actually want to act. Once checkout existed, the high-fidelity design could offer both paths: Message and Buy now.</p></div>
+    <p class="small rv" style="margin-top:18px">People also asked about reviews and verified sellers, which became the next thing to explore.</p>
+   </div>
+  </section>
+  <section class="stg bg-alt" id="selo-hifi" data-stage="hifi">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 6 of 6</p><h2 class="stn">High-fidelity design</h2></div>
+     <p class="sts">Warm, hand-drawn and finished</p>
+    </header>
+
+    <div class="split">
+     <div class="rv"><p>Testing left me a list of what came next. The high-fidelity design works through it, with hand-drawn illustrations and a living, organic logo.</p>
+      <ul class="ticks"><li class="done">Messaging and transaction flows</li><li class="done">A clearer main button and copy</li><li class="done">Child profile at onboarding, so sizes follow the child</li><li>Trust: reviews and seller verification</li></ul></div>
+     <figure class="illo rv"><img src="img/ill-joy.webp" alt="Illustration of two people high-fiving over a gift"></figure>
+    </div>
+    <div class="scr rv"><figure><img src="img/n_selo_welcome.webp?v=4" alt="Welcome"><figcaption class="small">Welcome</figcaption></figure><figure><img src="img/n_selo_shopfor.webp?v=4" alt="Onboarding: who you're shopping for"><figcaption class="small">Onboarding</figcaption></figure><figure><img src="img/n_selo_home.webp?v=4" alt="Home"><figcaption class="small">Home</figcaption></figure><figure><img src="img/n_selo_item.webp?v=4" alt="Item"><figcaption class="small">Item</figcaption></figure><figure><img src="img/n_selo_co-done.webp?v=4" alt="Order placed"><figcaption class="small">Order placed</figcaption></figure><figure><img src="img/n_selo_create-listing.webp?v=4" alt="Create a listing"><figcaption class="small">Create a listing</figcaption></figure><figure><img src="img/n_selo_listing-live.webp?v=4" alt="Listing live"><figcaption class="small">Listing live</figcaption></figure><figure><img src="img/n_selo_chat-lejla.webp?v=4" alt="Offers in chat"><figcaption class="small">Offers in chat</figcaption></figure></div>
+    <div class="vs rv"><div><p class="small">Colour</p><div class="swatch"><span style="background:#233329" title="#233329"></span><span style="background:#5E8360" title="#5E8360"></span><span style="background:#739A74" title="#739A74"></span><span style="background:#B8D0B8" title="#B8D0B8"></span><span style="background:#F8F6F0" title="#F8F6F0"></span><span style="background:#FCE3A6" title="#FCE3A6"></span><span style="background:#F5B027" title="#F5B027"></span><span style="background:#DFD9CA" title="#DFD9CA"></span></div></div><div class="fonts"><div class="font"><p class="small">Headings</p><p class="fname" style="font-family:'Fraunces',var(--sans)">Fraunces</p></div><div class="font"><p class="small">Body</p><p class="fname" style="font-family:'Plus Jakarta Sans',var(--sans)">Plus Jakarta Sans</p></div></div></div>
+    <div class="live" data-embed="prototypes/selo/" title="Selo prototype"></div>
+   </div>
+  </section>
+  <div class="wrap">
+   <div class="outcome rv"><p class="small">The outcome</p><blockquote class="big">A calm place to pass on what children outgrow, shaped around trust and the details parents care about most.</blockquote></div>
+   <a class="next" href="#bodiq"><span class="small">Next case study</span><span class="disp">Bodiq →</span></a>
+  </div>
+</article>
+
+<article class="case" id="bodiq" hidden style="--tint:#d9e8a6;--tint2:#eef3dc">
+  <div class="wrap">
+   <a class="back" href="#work">← All work</a>
+   <h1 class="disp">Bodiq</h1>
+   <p class="lead">A responsive fitness app where AI acts as a supportive trainer that adapts to your needs and schedule.</p>
+   <div class="meta"><span class="small">Role<b>End-to-end product design</b></span><span class="small">Timeline<b>Jun – Sep 2025</b></span><span class="small">Methods<b>Competitive analysis, persona, user flows</b></span><span class="small">Tools<b>Figma, FigJam, Notion, Claude</b></span><span class="small">Platform<b>Mobile and desktop</b></span></div>
+   <div class="thumb" style="--tb:#1f2b22">
+    <svg class="dec" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#b4f441" opacity=".5"><circle cx="260" cy="640" r="170"/><circle cx="1380" cy="170" r="100"/><circle cx="1400" cy="620" r="44"/><circle cx="180" cy="160" r="30"/></g></svg>
+    <div class="ph l"><img src="img/n_bodiq_b3.webp?v=4" alt="Bodiq summary"></div>
+    <div class="ph m"><img src="img/n_bodiq_b1.webp?v=4" alt="Bodiq home"></div>
+    <div class="ph r"><img src="img/n_bodiq_b2.webp?v=4" alt="Bodiq live workout"></div>
+   </div>
+   <div class="glance rv"><div><h3>The problem</h3><p>Fitness apps offer content but little personalisation, so beginners feel unmotivated and unsure about form.</p></div><div><h3>What I did</h3><p>Competitive research, a persona, user flows and iterated wireframes, with weekly checkpoints and feedback.</p></div><div><h3>The result</h3><p>A responsive app with adaptive plans, real-time form feedback and conversational AI coaching.</p></div></div>
+  </div><nav class="snav" aria-label="Process steps"><div class="wrap snav-in"><a href="#bodiq-research" data-s="research"><span>1</span>Research</a><a href="#bodiq-define" data-s="define"><span>2</span>Define</a><a href="#bodiq-flow" data-s="flow"><span>3</span>User flow</a><a href="#bodiq-wireframes" data-s="wireframes"><span>4</span>Wireframes</a><a href="#bodiq-hifi" data-s="hifi"><span>5</span>High fidelity</a><a href="#bodiq-system" data-s="system"><span>6</span>Visual system</a></div></nav>
+  <section class="stg bg-paper" id="bodiq-research" data-stage="research">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 1 of 6</p><h2 class="stn">Research</h2></div>
+     <p class="sts">Libraries, not trainers</p>
+    </header>
+
+    <div class="two-text rv"><p>I reviewed popular fitness apps. They all offer extensive exercise libraries.</p><p>But the same gaps showed up in each: nothing on form, no adapting to a person’s schedule and little to keep a beginner going.</p></div>
+    <div class="rv tablewrap"><table class="mx"><thead><tr><th>App</th><th>Exercise library</th><th>Guidance on form</th><th>Adapts to you</th><th>Keeps you motivated</th></tr></thead><tbody><tr><td>Sweat</td><td><i class="y" aria-label="yes"></i></td><td><i aria-label="no"></i></td><td><i aria-label="no"></i></td><td><i aria-label="no"></i></td></tr><tr><td>Fitbod</td><td><i class="y" aria-label="yes"></i></td><td><i aria-label="no"></i></td><td><i aria-label="no"></i></td><td><i aria-label="no"></i></td></tr><tr><td>Ladder</td><td><i class="y" aria-label="yes"></i></td><td><i aria-label="no"></i></td><td><i aria-label="no"></i></td><td><i aria-label="no"></i></td></tr><tr class="me"><td>Bodiq</td><td><i class="y" aria-label="yes"></i></td><td><i class="y" aria-label="yes"></i></td><td><i class="y" aria-label="yes"></i></td><td><i class="y" aria-label="yes"></i></td></tr></tbody></table></div>
+   </div>
+  </section>
+  <section class="stg bg-alt" id="bodiq-define" data-stage="define">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 2 of 6</p><h2 class="stn">Define</h2></div>
+     <p class="sts">Designing for Rebecca</p>
+    </header>
+
+    <div class="persona rv"><div class="av" aria-hidden="true">R</div><div><h3 class="pn">Rebecca, developer and mother, new to fitness</h3><p>Busy, new to fitness and unsure where to start.</p><div class="gf"><div><p class="small">Wants</p><ul class="chips"><li>Short workouts that fit her day</li><li>To learn proper form</li><li>To stay motivated</li></ul></div><div><p class="small">Struggles with</p><ul class="chips out"><li>Too many videos, too little guidance</li><li>Not knowing if she’s doing it right</li></ul></div></div><blockquote class="q">“People don’t need more videos; they need a trainer who understands them.”</blockquote></div></div>
+    <div class="hmw rv"><p class="small">The goal</p><blockquote class="big">An AI-powered digital experience that feels like a 24/7 personal trainer who adapts to the user, not the other way around.</blockquote></div>
+   </div>
+  </section>
+  <section class="stg bg-tint" id="bodiq-flow" data-stage="flow">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 3 of 6</p><h2 class="stn">User flow</h2></div>
+     <p class="sts">Getting started fast, without losing the personal</p>
+    </header>
+
+    <p class="intro rv">Beginners feel overwhelmed quickly, so the flow gets them moving in minutes. Instead of long forms, it uses conversational questions and a simple camera assessment.</p>
+    <ol class="uflow rv">
+     <li><span>1</span><b>Onboarding</b><p class="small">A short chat with the AI coach</p></li>
+     <li><span>2</span><b>Assessment</b><p class="small">A simple camera check</p></li>
+     <li><span>3</span><b>Personal plan</b><p class="small">Built from what it learned</p></li>
+     <li><span>4</span><b>Daily workout</b><p class="small">Fits the day’s schedule</p></li>
+     <li><span>5</span><b>Feedback loop</b><p class="small">The AI adapts as you go</p></li>
+    </ol>
+    <div class="trio rv"><img src="img/n_bodiq_b3.webp?v=4" alt="Plan summary: goals, struggles, injuries, likes"><img src="img/n_bodiq_b1.webp?v=4" alt="Daily workout card"><img src="img/n_bodiq_b2.webp?v=4" alt="Live workout with form accuracy"></div>
+   </div>
+  </section>
+  <section class="stg bg-paper" id="bodiq-wireframes" data-stage="wireframes">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 4 of 6</p><h2 class="stn">Wireframes</h2></div>
+     <p class="sts">Less on screen, more in the moment</p>
+    </header>
+
+    <figure class="fig2 wide rv"><img src="img/bodiq_lofi.webp" alt="Low-fidelity wireframes: sign up, chat onboarding, home with suggested routines, a workout view, the camera exercise mode and a workout summary" loading="lazy"><figcaption class="small"><b>Low fidelity</b>From a chat-style onboarding to the first finished workout.</figcaption></figure><span class="down" aria-hidden="true"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5v22M10 20l7 7 7-7"/></svg></span><figure class="fig2 wide rv"><img src="img/bodiq_explore.webp" alt="Six explorations of the Bodiq home screen in navy, grey, lime and black, moving from a round AI button to a labelled Chat with Bod button and a full-bleed workout card" loading="lazy"><figcaption class="small"><b>UI explorations</b>Six takes on the home screen, testing colour, card contrast and how visible the AI coach should be.</figcaption></figure>
+
+    <div class="wf" style="margin-top:clamp(28px,4vw,44px)">
+     <div class="rv"><p class="small">What worked</p><h3 class="it">Clear workouts, calm camera mode</h3><p>A simple workout interface with clear instructions, and a camera mode structured so it didn’t overwhelm.</p></div>
+     <div class="rv"><p class="small">What I changed</p><h3 class="it">How much to show mid-workout</h3><p>I removed unnecessary elements and kept the layout modular, so AI cues and form corrections only appear when needed.</p></div>
+    </div>
+   </div>
+  </section>
+  <section class="stg bg-alt" id="bodiq-hifi" data-stage="hifi">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 5 of 6</p><h2 class="stn">High-fidelity design</h2></div>
+     <p class="sts">A trainer that listens back</p>
+    </header>
+
+    <div class="feature rv"><figure class="fig"><div class="bodvo" id="bodvo" role="img" aria-label="Animated preview: Bod, the AI coach, asks onboarding questions out loud while a voice orb pulses, instead of a long sign-up form">
+<div class="wm" aria-hidden="true">BODIQ</div>
+<div class="phn" aria-hidden="true"><div class="sc"><span class="isl"></span><div class="hd"><b>BODIQ</b><span>SKIP ›</span></div><div class="bar"><i></i></div><canvas width="520" height="520"></canvas><p class="q"></p><span class="kb"></span><span class="home"></span></div></div>
+<div class="bub b1" aria-hidden="true">Nice to meet you!<br>Let’s get going.</div>
+<div class="bub b2" aria-hidden="true">Tell me about your<br>fitness goals</div>
+<div class="bub b3" aria-hidden="true">What type of workout<br>do you enjoy most?</div>
+<div class="bub b4" aria-hidden="true">Where do you prefer<br>to work out?</div>
+</div></figure><div><p class="small">Key decision</p><h3 class="pn">A conversation instead of a form</h3><p>You talk to Bod instead of filling in forms. It asks a few questions, one at a time.</p><p class="why"><b>Why:</b> it gets beginners started quickly while still collecting enough to personalise the plan.</p></div></div>
+    <div class="feature flip rv"><div class="fimg wide"><img src="img/b_bod.webp" alt="Bod introduces itself, sums up what it learned, then confirms"></div><div><p class="small">Key decision</p><h3 class="pn">Show what the AI understood</h3><p>Bod sums up goals, struggles, injuries and likes before building a plan, with “Let’s go” or “Not yet”.</p><p class="why"><b>Why:</b> people can check what the AI heard and stay in control before it acts.</p></div></div>
+    <div class="feature rv"><div class="fimg wide"><img src="img/b_workout.webp" alt="Workout card, details and live form feedback"></div><div><p class="small">Key decision</p><h3 class="pn">Cues only when they’re needed</h3><p>During a workout the screen shows the movement, reps and accuracy, and corrections appear only when needed.</p><p class="why"><b>Why:</b> the wireframes showed that too much on screen mid-workout overwhelms beginners.</p></div></div>
+    <div class="feature flip rv"><div class="fimg wide"><img src="img/b_desk.webp" alt="Bodiq home on a laptop: a carousel of workout, meal and rest cards with the Bod voice orb below" loading="lazy"></div><div><h3 class="pn">Room to plan on desktop</h3><p>On a bigger screen, workouts, meals and rest days sit side by side, and Bod stays within reach.</p></div></div>
+   </div>
+  </section>
+  <section class="stg bg-paper" id="bodiq-system" data-stage="system">
+   <div class="wrap">
+    <header class="sth rv">
+     <div><p class="step">Step 6 of 6</p><h2 class="stn">Visual system</h2></div>
+     <p class="sts">Bold energy, built on a grid</p>
+    </header>
+
+    <div class="vs rv"><div><p class="small">Colour</p><div class="swatch"><span style="background:#0e131b" title="#0e131b"></span><span style="background:#151b27" title="#151b27"></span><span style="background:#242f42" title="#242f42"></span><span style="background:#405377" title="#405377"></span><span style="background:#6d85b0" title="#6d85b0"></span><span style="background:#b4c6e7" title="#b4c6e7"></span><span style="background:#f6f6f6" title="#f6f6f6"></span><span style="background:#b4f441" title="#b4f441"></span><span style="background:#ccff72" title="#ccff72"></span></div></div><div class="fonts"><div class="font"><p class="small">Display</p><p class="fname" style="font-family:'FK Screamer Legacy',Impact,sans-serif;font-style:italic;text-transform:uppercase">FK Screamer Legacy</p></div><div class="font"><p class="small">Headings</p><p class="fname" style="font-family:'Barlow Semi Condensed',var(--sans)">Barlow Semi Condensed</p></div><div class="font"><p class="small">Body</p><p class="fname" style="font-family:'Mulish',var(--sans)">Mulish</p></div></div></div>
+    <div class="gridv rv"><p class="small">8-point grid, with 4, 8 and 12 columns and 24 to 80px margins</p><div class="devs" aria-hidden="true"><figure class="dev" style="--f:.9;--ar:9/16;--c:4;--pad:9%;--rad:14px;--g:4px"><div class="frm"><div class="ui mob"><span class="hdr"><b class="ic"></b><b class="lg">BODIQ</b><b class="ic"></b></span><span class="car"><span class="cd on"><b class="im"></b><b class="tg"></b><b class="t1"></b><b class="t2"></b><span class="cps"><b></b><b></b><b></b></span></span></span><span class="pill"><b></b>Chat with Bod</span></div><div class="cols"><i></i><i></i><i></i><i></i></div></div><figcaption class="small">Mobile · 4</figcaption></figure><figure class="dev" style="--f:1.6;--ar:3/4;--c:8;--pad:7%;--g:4px"><div class="frm"><div class="ui tab"><span class="hdr"><b class="ic"></b><b class="lg">BODIQ</b><b class="ic"></b></span><span class="car"><span class="cd sd"><b class="im"></b><b class="tg"></b><b class="t1"></b><b class="t2"></b><span class="cps"><b></b><b></b><b></b></span></span><span class="cd on"><b class="im"></b><b class="tg"></b><b class="t1"></b><b class="t2"></b><span class="cps"><b></b><b></b><b></b></span></span><span class="cd sd"><b class="im"></b><b class="tg"></b><b class="t1"></b><b class="t2"></b><span class="cps"><b></b><b></b><b></b></span></span></span><span class="orb"></span></div><div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><figcaption class="small">Tablet · 8</figcaption></figure><figure class="dev" style="--f:3;--ar:16/10;--c:12;--pad:6%;--rad:8px"><div class="frm"><div class="ui desk"><span class="hdr"><b class="lg">BODIQ</b><b class="ic"></b></span><span class="car"><b class="arr">‹</b><span class="cd sd far"><b class="im"></b><b class="tg"></b><b class="t1"></b><b class="t2"></b><span class="cps"><b></b><b></b><b></b></span></span><span class="cd sd"><b class="im"></b><b class="tg"></b><b class="t1"></b><b class="t2"></b><span class="cps"><b></b><b></b><b></b></span></span><span class="cd on"><b class="im"></b><b class="tg"></b><b class="t1"></b><b class="t2"></b><span class="cps"><b></b><b></b><b></b></span></span><span class="cd sd"><b class="im"></b><b class="tg"></b><b class="t1"></b><b class="t2"></b><span class="cps"><b></b><b></b><b></b></span></span><span class="cd sd far"><b class="im"></b><b class="tg"></b><b class="t1"></b><b class="t2"></b><span class="cps"><b></b><b></b><b></b></span></span><b class="arr">›</b></span><span class="orb"></span></div><div class="cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><figcaption class="small">Desktop · 12</figcaption></figure></div></div>
+    <figure class="rdemo rv"><p class="small">The home screen reflowing from phone to tablet to desktop</p><div class="rstage" aria-hidden="true"><div class="rdev"><div class="rscr"><div class="rapp"><div class="rtop"><i class="ric"></i><b>BODIQ</b><i class="ric"></i></div><div class="rcar"><span class="rarr">‹</span><div class="rc far"><span class="rim"><em>Strength</em></span><b>Fire abs</b><span class="rl"></span><span class="rch"><i></i><i></i><i></i></span></div><div class="rc "><span class="rim"><em>Upcoming</em></span><b>Power legs</b><span class="rl"></span><span class="rch"><i></i><i></i><i></i></span></div><div class="rc on"><span class="rim"><em>Today</em></span><b>Glutes and core</b><span class="rl"></span><span class="rch"><i></i><i></i><i></i></span></div><div class="rc "><span class="rim"><em>Dinner</em></span><b>Grilled chicken bowl</b><span class="rl"></span><span class="rch"><i></i><i></i><i></i></span></div><div class="rc far"><span class="rim"><em>Recovery</em></span><b>Built in rest</b><span class="rl"></span><span class="rch"><i></i><i></i><i></i></span></div><span class="rarr">›</span></div><div class="rbot"><span class="rchat"><i></i>Chat with Bod</span><span class="rorb"></span></div></div></div></div></div><figcaption class="rlabels"><span>Mobile</span><span>Tablet</span><span>Desktop</span></figcaption></figure>
+   <div class="live" data-embed="prototypes/bodiq/" title="Bodiq prototype"></div>
+   </div>
+  </section>
+  <div class="wrap">
+   <div class="outcome rv"><p class="small">The outcome</p><blockquote class="big">Less a library of exercise videos, more a personal trainer that fits into everyday life.</blockquote></div>
+   <a class="next" href="#aura"><span class="small">Next case study</span><span class="disp">Aura →</span></a>
+  </div>
+</article>
+</main>
+
+<script>
+{
+/* torn paper edges, seeded so they look the same every visit */
+let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+const edge=(n,h)=>{let p=[];for(let i=0;i<=n;i++)p.push(`${(i/n*100).toFixed(2)}% ${(rnd()*h+(i%3?0:h*.4)).toFixed(1)}px`);return p};
+document.querySelectorAll('.torn').forEach(el=>{const soft=el.id==='work';el.style.clipPath=`polygon(${(soft?edge(140,6):edge(70,16)).join(',')},100% 100%,0 100%)`});
+document.querySelectorAll('.torn-all').forEach(el=>{const t=edge(40,12),b=edge(40,12).reverse().map(x=>{const[a,y]=x.split(' ');return `${a} calc(100% - ${y})`});el.style.setProperty('--cp',`polygon(${t.join(',')},${b.join(',')})`)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const home=document.getElementById('home'),dive=document.getElementById('top-of-page'),pro=document.getElementById('pro'),top=document.getElementById('top'),crumb=document.getElementById('crumb');
+const lays=[...document.querySelectorAll('#top-of-page .lay')];
+const navs=[...document.querySelectorAll('.nav a')];
+const cases=['aura','selo','bodiq'];
+const cl=v=>v<0?0:v>1?1:v;
+let view='home',ticking=false;
+
+const frame=()=>{ticking=false;const y=scrollY,h=innerHeight;
+ if(view==='home'){
+  const p=cl(y/(dive.offsetHeight-h));
+  if(!reduce&&y<dive.offsetHeight){
+   lays.forEach(l=>{const d=parseFloat(l.dataset.d);l.style.transform=`translateY(${-p*d*h*.25}px) scale(${1+p*(.15+d*1.6)})`});
+   pro.style.transform=`translateY(${-p*80}px)`;pro.style.opacity=1-cl(p*1.6);
+  }
+  top.classList.toggle('solid',y>dive.offsetHeight-h*.3);crumb.hidden=true;
+  let cur=null;navs.forEach(a=>{const el=document.getElementById(a.dataset.n);if(el.getBoundingClientRect().top<h*.4)cur=a});
+  if(cur===navs[1]&&document.getElementById('values').getBoundingClientRect().top<h*.4)cur=navs[1];
+  navs.forEach(a=>a.toggleAttribute('aria-current',a===cur));
+ }else{top.classList.add('solid');
+  const art=document.getElementById(view),ttl=art.querySelector('h1');
+  crumb.textContent=ttl.textContent;crumb.href='#'+view;crumb.hidden=ttl.getBoundingClientRect().bottom>top.offsetHeight;
+  const st=[...art.querySelectorAll('.stg')],ln=[...art.querySelectorAll('.snav a')];let ci=-1;
+  st.forEach((el,i)=>{if(el.getBoundingClientRect().top<h*.45)ci=i});
+  ln.forEach((a,i)=>{a.toggleAttribute('aria-current',i===ci);a.classList.toggle('done',i<ci)});
+  const cur=ln[ci];if(cur&&cur!==window.__lastStage){window.__lastStage=cur;const bar=cur.parentNode;bar.scrollTo({left:cur.offsetLeft-bar.clientWidth/2+cur.clientWidth/2,behavior:'smooth'})}
+ }
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+
+/* live prototypes, rendered when their case opens */
+const done=new Set();
+const embedIn=id=>{
+ for(const el of document.querySelectorAll(`#${id} [data-embed]`)){
+  if(done.has(el))continue;done.add(el);
+  const f=document.createElement('iframe');f.src=el.dataset.embed;f.title=el.title||'Prototype';f.loading='lazy';
+  f.style.cssText='display:block;width:100%;height:100%;border:0;border-radius:12px;background:#fff';
+  el.append(f);
+ }
+};
+
+/* on phones the prototype opens full screen instead of a window in a window */
+const closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.className='btn liveclose';closeBtn.textContent='Close prototype ✕';closeBtn.hidden=true;document.body.append(closeBtn);
+const closeLive=()=>{document.querySelectorAll('.live.full').forEach(el=>el.classList.remove('full'));closeBtn.hidden=true;document.documentElement.style.overflow=''};
+closeBtn.addEventListener('click',closeLive);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLive()});
+document.querySelectorAll('.live').forEach(el=>{const b=document.createElement('button');b.type='button';b.className='liveopen';const art=el.closest('.case'),nm=art.querySelector('h1').textContent,pic=art.querySelector('.thumb .ph.m img');b.setAttribute('aria-label','Try the '+nm+' prototype, opens full screen');b.innerHTML=(pic?`<span class="lo-ph"><img src="${pic.getAttribute('src')}" alt=""></span>`:'<span></span>')+`<span><span class="lo-t">Try the ${nm} prototype</span><span class="lo-s">Tap through the real flow, full screen</span></span><span class="lo-go" aria-hidden="true">→</span>`;b.addEventListener('click',()=>{el.classList.add('full');closeBtn.hidden=false;document.documentElement.style.overflow='hidden';embedIn(view)});el.before(b)});
+
+/* #aura, #selo, #bodiq open a case study; anything else is the home page */
+const route=()=>{
+ const h=location.hash.slice(1);
+ const base=h.split('-')[0];
+ const next=cases.includes(base)?base:'home';closeLive();
+ if(next!==view){
+  view=next;
+  home.hidden=view!=='home';
+  cases.forEach(c=>document.getElementById(c).hidden=c!==view);
+  navs.forEach(a=>a.removeAttribute('aria-current'));
+  if(view!=='home'){if(h===base)scrollTo({top:0,behavior:'instant'});navs[0].setAttribute('aria-current','');embedIn(view);document.title=view[0].toUpperCase()+view.slice(1)+' · Dženana'}
+  else document.title='Dženana · Product designer';
+  document.querySelectorAll(`#${view==='home'?'home':view} .rv`).forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('on')});
+ }
+ if(view==='home'&&h&&h!=='top-of-page'){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:'instant'}))}
+ else if(view==='home'&&h==='top-of-page')scrollTo({top:0});
+ else if(view!=='home'&&h!==base){const el=document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth'}))}
+ frame();
+};
+addEventListener('hashchange',route);route();
+}
+
+/* Bod voice onboarding preview */
+(()=>{const root=document.getElementById('bodvo');if(!root)return;
+const cv=root.querySelector('canvas'),cx=cv.getContext('2d'),q=root.querySelector('.q'),bar=root.querySelector('.bar i'),bubs=[...root.querySelectorAll('.bub')];
+const lines=['Nice to meet you! Let’s get going.','Tell me about your fitness goals','What type of workout do you enjoy most?','Where do you prefer to work out?'];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rs=11;const r=()=>(rs=(rs*9301+49297)%233280)/233280;
+const P=Array.from({length:1400},()=>{const u=r();return{a:r()*Math.PI*2,d:.3+Math.sqrt(u)*.7,s:1.6+r()*2.6,w:(r()-.5)*.6,o:.3+r()*.7,k:r()*6.28}});
+let step=-1,t0=performance.now(),vis=false,raf=0;
+const draw=t=>{const W=cv.width,c=W/2,sec=(t-t0)/1000;cx.clearRect(0,0,W,W);
+ const talk=still?0:(.5+.5*Math.sin(sec*7.3))*(.5+.5*Math.sin(sec*2.1+1))*(sec%3.6<2.4?1:.25);
+ for(const p of P){const ang=p.a+sec*.18*p.w+ (still?0:Math.sin(sec*.9+p.k)*.02);
+  const rad=W*.2*(p.d+talk*.2*Math.sin(p.k+sec*3))+W*.06;
+  const x=c+Math.cos(ang)*rad,y=c+Math.sin(ang)*rad;
+  cx.globalAlpha=p.o*(.35+.65*p.d);cx.fillStyle=p.d>.8?'#d4ff7a':'#a6e33a';cx.beginPath();cx.arc(x,y,p.s,0,6.283);cx.fill()}
+ cx.globalAlpha=1};
+const next=()=>{step=(step+1)%5;
+ if(step===4){bubs.forEach(b=>b.classList.remove('in','now'));q.style.opacity=0;bar.style.width='12%';return}
+ q.style.opacity=0;setTimeout(()=>{q.textContent=lines[step];q.style.opacity=1},300);
+ bubs.forEach((b,i)=>{b.classList.toggle('in',i<=step);b.classList.toggle('now',i===step)});
+ bar.style.width=(12+step*22)+'%'};
+const loop=t=>{draw(t);if(vis&&!still)raf=requestAnimationFrame(loop)};
+let iv=0;
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;
+ if(vis){if(still){bubs.forEach(b=>b.classList.add('in'));q.textContent=lines[1];bar.style.width='56%';draw(t0);return}
+  if(step<0)next();if(!iv)iv=setInterval(next,3600);cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+ else{clearInterval(iv);iv=0;cancelAnimationFrame(raf)}},{threshold:.2}).observe(root);
+})();
+</script>
+</body>
+</html>

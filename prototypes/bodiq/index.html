@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodiq live prototype</title>
+<meta name="claude:search" content="A clickable phone prototype of Bodiq, a fitness app with an AI trainer called Bod. Tap through sign-in, a spoken or tapped onboarding, home cards, a live workout with form cues, a recipe, profile insights, and voice and text chat with the coach. Dark navy with lime accents, with links beside the phone that jump to each flow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&amp;family=Barlow+Semi+Condensed:wght@400;500;600&amp;family=Mulish:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+html{background:#0E131B;color-scheme:dark}body{margin:0;background:#0E131B;overflow:hidden}
+*{box-sizing:border-box}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #B4F441;outline-offset:2px}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:#0E131B;overflow:hidden}
+.btn{height:52px;width:100%;border-radius:26px;border:0;background:#B4F441;color:#0E131B;font:700 15px/1 Mulish;letter-spacing:.06em;text-transform:uppercase}
+.btn:disabled{background:#242F42;color:#6D85B0;cursor:default}
+.ghost{background:transparent;color:#B4F441;border:1.5px solid #B4F441}
+.ib{width:48px;height:48px;border-radius:24px;border:0;background:#242F42;color:#F6F6F6;display:flex;align-items:center;justify-content:center;flex:none}
+.chip{height:44px;padding:0 18px;border-radius:22px;border:1.5px solid #405377;background:transparent;color:#F6F6F6;font:600 15px Mulish}
+.chip.on{background:#B4F441;border-color:#B4F441;color:#0E131B}
+@font-face{font-family:'FK Screamer SemiSlanted';src:url('fonts/semislanted.woff2') format('woff2');font-display:block}
+@font-face{font-family:'FK Screamer Upright';src:url('fonts/upright.woff2') format('woff2');font-display:block}
+.disp{font-family:'FK Screamer SemiSlanted','Barlow Condensed',sans-serif;font-weight:400;letter-spacing:0;line-height:1}
+.lbl{font:500 12px/1.3 Mulish;color:#A4A4A4}
+.val{font:500 21px/1.2 'Barlow Semi Condensed',sans-serif;color:#F6F6F6}
+.sub{font:500 15px/1.2 'Barlow Semi Condensed',sans-serif;color:#B4F441;letter-spacing:.06em;text-transform:uppercase}
+.row{display:flex;align-items:center}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 49px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.orb{animation:breathe 4.5s ease-in-out infinite}.orb.live{animation:spin 9s linear infinite,breathe 1.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}@keyframes spin{to{rotate:360deg}}
+@keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}.typing span{animation:dot 1.2s infinite}.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes peek{0%,50%,100%{transform:rotateY(0)}62%{transform:rotateY(-11deg)}76%{transform:rotateY(4deg)}88%{transform:rotateY(-1deg)}}.peek{animation:peek 4.8s ease-in-out .9s infinite}
+@keyframes rise{from{transform:translateY(16px);opacity:0}}.rise{animation:rise .45s ease-out}
+@media (prefers-reduced-motion:reduce){.orb,.orb.live,.typing span,.rise,.peek{animation:none}}
+.pv{width:100%;height:100vh;box-sizing:border-box;padding:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:56px;background:radial-gradient(120% 90% at 78% 40%,#1A2333 0%,#0E131B 62%);font-family:Mulish,sans-serif;color:#F6F6F6}
+.pv aside{width:290px;display:flex;flex-direction:column;gap:16px}
+.pv h1{margin:0;font:700 28px/1.1 Mulish;letter-spacing:-.01em}
+.pv .lead{margin:0;font:500 15px/1.5 Mulish;color:#A4AEC2}
+.pv .jump{display:flex;flex-direction:column;gap:6px}
+.pv .jump button{text-align:left;min-height:44px;padding:9px 14px;border-radius:12px;background:#151B27;border:1px solid #2A3548;color:#F6F6F6;font:500 15px Mulish;transition:border-color .2s,background .2s}
+.pv .jump button:hover{border-color:#6D85B0}
+.pv .jump button.cur{border-color:#B4F441;background:#1A2414}
+.pv .rst{height:48px;border-radius:14px;border:1.5px solid #B4F441;background:transparent;color:#B4F441;font:700 14px Mulish;letter-spacing:.04em;text-transform:uppercase}
+.pv .rst:hover{background:rgba(180,244,65,.08)}
+.pv .note{margin:0;font:500 13px/1.45 Mulish;color:#8592A8}
+.pv .ph{flex:none;border-radius:44px;box-shadow:0 0 0 10px #05080D,0 0 0 11px #2A3548,0 40px 90px rgba(0,0,0,.55)}
+@media(max-width:820px){.pv aside{display:none}.pv{gap:0}}
+@media(max-height:940px){.pv .ph,.pv aside{zoom:0.9}}@media(max-height:860px){.pv .ph,.pv aside{zoom:0.82}}@media(max-height:780px){.pv .ph,.pv aside{zoom:0.74}}@media(max-height:700px){.pv .ph,.pv aside{zoom:0.66}}@media(max-height:620px){.pv .ph,.pv aside{zoom:0.58}}@media(max-height:540px){.pv .ph,.pv aside{zoom:0.5}}
+@media(max-width:440px){.pv{padding:8px}}
+</style>
+</head>
+<body>
+<template id="app-template">
+<div class="pv">
+<aside>
+<div class="disp" style="font-size: 40px; color: #B4F441">BODIQ</div>
+<h1>Bodiq prototype</h1>
+<p class="lead">Click through it like the real app, or jump straight to a flow.</p>
+<div class="jump">
+<sc-for list="{{jumps}}" as="j" hint-placeholder-count="8">
+<button class="{{j.cls}}" aria-current="{{j.cur}}" onClick="{{j.go}}">{{j.label}}</button>
+</sc-for>
+</div>
+<button class="rst" onClick="{{restart}}">Restart prototype</button>
+<p class="note">Names, workouts, meals and stats are sample data. Nothing is sent anywhere.</p>
+</aside>
+<div class="ph">
+<div style="position: relative; width: 402px; height: 874px; overflow: hidden; background: #0E131B; color: #F6F6F6; font-family: Mulish, sans-serif; border-radius: 44px">
+
+<!-- ============ WELCOME ============ -->
+<sc-if value="{{on.welcome}}" hint-placeholder-val="{{true}}">
+<div class="scr">
+<img src="img/sprint.jpg" alt="Athlete mid-sprint in a dark gym" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,19,27,0) 30%, rgba(14,19,27,.75) 52%, #0E131B 78%)"></div>
+<div class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 32px 52px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div class="disp" style="font-size: 64px; color: #B4F441">BODIQ</div>
+<p style="margin: 14px 0 36px; font: 500 17px/1.45 Mulish; color: #F6F6F6">Your AI-powered personal trainer is here to help you build a fitness routine that fits you.</p>
+<div style="font: 500 22px 'Barlow Semi Condensed', sans-serif; margin-bottom: 18px">Continue with</div>
+<div class="row" style="gap: 28px; margin-bottom: 32px">
+<button aria-label="Continue with Google" onClick="{{toOb}}" style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(246,246,246,.6); background: rgba(14,19,27,.4); display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EB4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>
+</button>
+<button aria-label="Continue with Apple" onClick="{{toOb}}" style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(246,246,246,.6); background: rgba(14,19,27,.4); display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="#F6F6F6" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6s1.7-.8 3.3-.8 2 .8 3.4.8 2.2-1.3 3-2.5a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.5-4.2zM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+</button>
+<button aria-label="Continue with email" onClick="{{toEmail}}" style="width: 56px; height: 56px; border-radius: 28px; border: 1.5px solid rgba(246,246,246,.6); background: rgba(14,19,27,.4); display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F6F6F6" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+</button>
+</div>
+<div style="font: 500 15px Mulish; color: #F6F6F6">Or continue as a <button onClick="{{toOb}}" style="background: none; border: 0; padding: 0; color: #B4F441; font: 600 15px Mulish; text-decoration: underline">guest</button></div>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ EMAIL SIGN IN ============ -->
+<sc-if value="{{on.email}}" hint-placeholder-val="{{false}}">
+<div class="scr">
+<img src="img/sprint.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35">
+<div class="rise" style="position: absolute; left: 0; right: 0; bottom: 0; background: #151B27; border-radius: 32px 32px 44px 44px; padding: 28px 24px 44px; display: flex; flex-direction: column; gap: 18px">
+<div class="row" style="justify-content: space-between">
+<div style="font: 600 22px 'Barlow Semi Condensed', sans-serif">Continue with email</div>
+<button class="ib" aria-label="Close" onClick="{{toWelcome}}" style="width: 40px; height: 40px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Email</span>
+<span class="row" style="height: 52px; border-radius: 14px; background: #0E131B; border: 1.5px solid #405377; padding: 0 16px; gap: 10px">
+<input id="email" type="email" value="{{email}}" onChange="{{setEmail}}" placeholder="youremail@email.com" autocomplete="email" style="flex: 1; background: none; border: 0; color: #F6F6F6; font: 500 16px Mulish; outline: none">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C9FC2" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+</span></label>
+<label style="display: flex; flex-direction: column; gap: 8px"><span class="lbl">Password</span>
+<span class="row" style="height: 52px; border-radius: 14px; background: #0E131B; border: 1.5px solid #405377; padding: 0 16px; gap: 10px">
+<input id="pw" type="{{pwType}}" value="{{pw}}" onChange="{{setPw}}" placeholder="At least 6 characters" autocomplete="current-password" style="flex: 1; background: none; border: 0; color: #F6F6F6; font: 500 16px Mulish; outline: none">
+<button aria-label="Show or hide password" onClick="{{togglePw}}" style="background: none; border: 0; padding: 4px; display: flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C9FC2" stroke-width="1.6" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</span></label>
+<button class="btn" disabled="{{emailBad}}" onClick="{{toOb}}" style="margin-top: 6px">Continue</button>
+<div class="lbl" style="text-align: center">Prototype: any email and a 6+ character password work.</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ ONBOARDING HEADER (shared) ============ -->
+<sc-if value="{{on.obHeader}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 0; right: 0; top: 0; z-index: 5; padding-top: 54px">
+<div class="row" style="height: 56px; padding: 0 24px; justify-content: space-between">
+<div class="disp" style="font-size: 28px">BODIQ</div>
+<button onClick="{{skip}}" class="row" style="background: none; border: 0; color: #F6F6F6; font: 500 15px Mulish; letter-spacing: .06em; gap: 6px; height: 44px">SKIP <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div style="height: 2px; background: #242F42"><div style="height: 2px; background: #B4F441; width: {{obPct}}%; transition: width .5s"></div></div>
+</div>
+</sc-if>
+
+<!-- ============ ONBOARDING: INTRO / MIC / KNOW YOU ============ -->
+<sc-if value="{{on.intro}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="align-items: center; padding: 140px 24px 48px">
+<sc-if value="{{on.ob2}}" hint-placeholder-val="{{false}}">
+<div class="row rise" style="width: 100%; gap: 14px; background: #1E2532; border-radius: 20px; padding: 16px 18px">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F6F6F6" stroke-width="1.3" aria-hidden="true" style="flex: none"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.4"/></svg>
+<div><div style="font: 700 14px Mulish">Privacy commitment</div><div style="font: 400 13px/1.4 Mulish; color: #C9D3E6; margin-top: 2px">Your voice is processed on your device. Nothing you say leaves your phone.</div></div>
+</div>
+</sc-if>
+<div style="flex: 1"></div>
+<img class="orb" src="img/orb.png" alt="Bod, your AI coach" style="position: absolute; left: 53px; top: 236px; width: 296px; height: 296px">
+<p class="rise" style="margin: 0 0 32px; text-align: center; font: 500 24px/1.3 'Barlow Semi Condensed', sans-serif; white-space: pre-line">{{introText}}</p>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 12px">
+<button class="btn" onClick="{{introNext}}">{{introCta}}</button>
+<sc-if value="{{on.ob2}}" hint-placeholder-val="{{false}}"><button onClick="{{introNext}}" style="height: 44px; background: none; border: 0; color: #A4A4A4; font: 600 14px Mulish">Not now, I'll type instead</button></sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ ONBOARDING: QUESTIONS ============ -->
+<sc-if value="{{on.q}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="padding: 136px 24px 40px">
+<div class="lbl" style="font-size: 13px; color: #B4F441">Question {{qNum}} of 4 · Speak, tap or type</div>
+<h2 class="rise" style="margin: 20px 0 6px; font: 600 30px/1.15 'Barlow Semi Condensed', sans-serif">{{q.title}}</h2>
+<p style="margin: 0 0 24px; font: 400 15px/1.45 Mulish; color: #A4A4A4">{{q.hint}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{q.options}}" as="o" hint-placeholder-count="5">
+<button class="chip {{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{typing}}" hint-placeholder-val="{{false}}">
+<div class="row" style="gap: 10px; margin-top: 18px">
+<input id="custom" value="{{custom}}" onChange="{{setCustom}}" onKeyDown="{{customKey}}" placeholder="Type your own answer" aria-label="Type your own answer" style="flex: 1; height: 48px; border-radius: 24px; background: #151B27; border: 1.5px solid #405377; color: #F6F6F6; font: 500 16px Mulish; padding: 0 18px; outline: none">
+<button class="ib" aria-label="Add answer" onClick="{{addCustom}}" style="background: #B4F441; color: #0E131B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+</sc-if>
+<div style="flex: 1"></div><img class="orb live" src="img/orb.png" alt="Bod is listening" style="position: absolute; left: 126px; top: 612px; width: 150px; height: 150px; pointer-events: none">
+<div class="row" style="gap: 12px">
+<button class="ib" aria-label="Previous question" onClick="{{qBack}}" style="width: 52px; height: 52px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<button class="btn" disabled="{{qEmpty}}" onClick="{{qNext}}" style="flex: 1">Continue</button>
+<button class="ib" aria-label="Type an answer" onClick="{{toggleTyping}}" style="width: 52px; height: 52px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14h8"/></svg></button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ ONBOARDING: SUMMARY ============ -->
+<sc-if value="{{on.summary}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="padding: 140px 24px 40px">
+<h2 class="rise" style="margin: 0 0 28px; text-align: center; font: 500 26px/1.25 'Barlow Semi Condensed', sans-serif">Here's what<br>I know about you:</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="row" style="gap: 16px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><div class="lbl">Goals</div><div class="val">{{sum.goals}}</div></div></div>
+<div class="row" style="gap: 16px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true" style="flex: none"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><div class="lbl">Struggles</div><div class="val">{{sum.struggles}}</div></div></div>
+<div class="row" style="gap: 16px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><div><div class="lbl">Injuries</div><div class="val">{{sum.injuries}}</div></div></div>
+<div class="row" style="gap: 16px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true" style="flex: none"><path d="M7 10v11H3V10zM7 10l4-8a2.5 2.5 0 0 1 2.5 3l-.8 4H19a2 2 0 0 1 2 2.3l-1.4 7.5A2 2 0 0 1 17.6 21H7"/></svg><div><div class="lbl">Likes</div><div class="val">{{sum.likes}}</div></div></div>
+</div>
+<p style="margin: 36px 0 20px; text-align: center; font: 500 22px 'Barlow Semi Condensed', sans-serif">Ready for your plan?</p>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<button class="btn" onClick="{{toReady}}">Let's go</button>
+<button class="btn ghost" onClick="{{editAnswers}}">Not yet, edit answers</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ ONBOARDING: READY ============ -->
+<sc-if value="{{on.ready}}" hint-placeholder-val="{{false}}">
+<button class="scr" onClick="{{toHome}}" aria-label="Continue to home" style="border: 0; color: #F6F6F6; align-items: center; justify-content: flex-start; padding-top: 240px; gap: 36px">
+<img class="orb" src="img/check.png" alt="" style="width: 296px; height: 289px">
+<div class="rise" style="font: 500 26px 'Barlow Semi Condensed', sans-serif">Great! Let's get to work!</div>
+<div class="lbl">Building your first week…</div>
+</button>
+</sc-if>
+
+<!-- ============ HOME ============ -->
+<sc-if value="{{on.home}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="padding-top: 54px">
+<div class="row" style="height: 52px; padding: 0 24px; justify-content: space-between">
+<div class="disp" style="font-size: 30px">BODIQ</div>
+</div>
+<div class="row" style="padding: 6px 24px 20px; justify-content: space-between; align-items: center">
+<div><div class="lbl" style="margin-bottom: 2px">{{today}}</div><div style="font: 600 22px/1.15 'Barlow Semi Condensed', sans-serif">Good evening, Rebecca</div></div>
+<button aria-label="Open profile" onClick="{{toProfile}}" style="width: 44px; height: 44px; border-radius: 22px; border: 2px solid #405377; padding: 0; overflow: hidden; background: none"><img src="img/rebecca.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+</div>
+<div class="track" ref="{{setTrack}}" onScroll="{{onTrack}}" style="perspective: 1400px">
+
+<!-- card 0: past -->
+<div class="{{peek0}}" style="flex: none; width: 304px; height: 528px; scroll-snap-align: center; position: relative">
+<div onClick="{{flip0}}" style="position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform: rotateY({{rot0}}deg); cursor: pointer">
+<div style="position: absolute; inset: 0; backface-visibility: hidden; border-radius: 28px; overflow: hidden; background: #151B27">
+<img src="img/plank.jpg" alt="Woman holding a forearm plank" style="width: 304px; height: 362px; object-fit: cover; display: block">
+<span style="position: absolute; top: 18px; right: 18px; background: #B4F441; color: #0E131B; font: 700 12px Mulish; letter-spacing: .06em; padding: 7px 12px; border-radius: 14px">COMPLETED</span>
+<div style="padding: 16px 22px 0">
+<div class="disp" style="font-size: 34px">Fire abs</div>
+<div class="sub" style="margin-top: 4px">+15% longer plank</div>
+<div class="row" style="justify-content: space-between; margin-top: 18px; text-align: center; font: 500 13px Mulish">
+<div style="width: 76px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C9FC2" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/></svg><div>32:29</div></div>
+<div style="width: 76px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C9FC2" stroke-width="1.6" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.7-2.6-6.2-4.4-8.6-.6 2-1.6 3-2.9 3.6C12 6.6 10.3 4 8 2c.4 3-3 5.8-3 11.2C5 19.3 8 22 12 22z"/></svg><div>325 kcal</div></div>
+<div style="width: 76px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C9FC2" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><div>+34%</div></div>
+</div>
+</div>
+</div>
+<div style="position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(180deg); border-radius: 28px; background: #151B27; padding: 28px 24px; display: flex; flex-direction: column">
+<div class="disp" style="font-size: 36px">Fire abs</div>
+<div class="sub" style="margin-top: 6px">Sunday, 13:48 · Strength</div>
+<div style="display: flex; flex-direction: column; gap: 18px; margin-top: 30px">
+<div class="row" style="gap: 16px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/></svg><div><div class="lbl">Exercise time</div><div class="val">32:29 mins</div></div></div>
+<div class="row" style="gap: 16px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.7-2.6-6.2-4.4-8.6-.6 2-1.6 3-2.9 3.6C12 6.6 10.3 4 8 2c.4 3-3 5.8-3 11.2C5 19.3 8 22 12 22z"/></svg><div><div class="lbl">Calories burned</div><div class="val">325 kcal</div></div></div>
+<div class="row" style="gap: 16px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><div><div class="lbl">Form accuracy</div><div class="val">+34% vs last week</div></div></div>
+<div class="row" style="gap: 16px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true"><rect x="5" y="6.5" width="3" height="11" rx="1"/><rect x="16" y="6.5" width="3" height="11" rx="1"/><path d="M2.5 9.5v5M21.5 9.5v5M8 12h8"/></svg><div><div class="lbl">Muscle groups</div><div class="val">Abs, glutes, lats, shoulders</div></div></div>
+</div>
+<div style="flex: 1"></div>
+<div class="lbl" style="text-align: center">Tap anywhere to flip back</div>
+</div>
+</div>
+</div>
+
+<!-- card 1: upcoming -->
+<div class="{{peek1}}" style="flex: none; width: 304px; height: 528px; scroll-snap-align: center; position: relative">
+<div onClick="{{flip1}}" style="position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform: rotateY({{rot1}}deg); cursor: pointer">
+<div style="position: absolute; inset: 0; backface-visibility: hidden; border-radius: 28px; overflow: hidden; background: #151B27">
+<img src="img/deadlift.jpg" alt="Man performing a barbell deadlift with leg muscles highlighted" style="width: 304px; height: 362px; object-fit: cover; display: block">
+<span style="position: absolute; top: 18px; right: 18px; background: #B4F441; color: #0E131B; font: 700 12px Mulish; letter-spacing: .06em; padding: 7px 12px; border-radius: 14px">{{legsBadge}}</span>
+<div style="padding: 16px 22px 0">
+<div class="disp" style="font-size: 34px">Power legs</div>
+<div class="sub" style="margin-top: 4px">Lower body</div>
+<div class="row" style="justify-content: space-between; margin-top: 18px; text-align: center; font: 500 13px Mulish">
+<div style="width: 76px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C9FC2" stroke-width="1.8" aria-hidden="true"><path d="M5 20v-3M10 20v-7M15 20v-11M20 20V4"/></svg><div>Beginner</div></div>
+<div style="width: 76px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C9FC2" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/></svg><div>30 mins</div></div>
+<div style="width: 76px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C9FC2" stroke-width="1.6" aria-hidden="true"><rect x="5" y="6.5" width="3" height="11" rx="1"/><rect x="16" y="6.5" width="3" height="11" rx="1"/><path d="M2.5 9.5v5M21.5 9.5v5M8 12h8"/></svg><div>Gym</div></div>
+</div>
+</div>
+</div>
+<div style="position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(180deg); border-radius: 28px; background: #151B27; padding: 28px 24px; display: flex; flex-direction: column">
+<div class="disp" style="font-size: 36px">Power legs</div>
+<div class="sub" style="margin-top: 6px">Lower body</div>
+<div style="display: flex; flex-direction: column; gap: 18px; margin-top: 30px">
+<div class="row" style="gap: 16px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.8" aria-hidden="true"><path d="M5 20v-3M10 20v-7M15 20v-11M20 20V4"/></svg><div><div class="lbl">Level</div><div class="val">Beginner</div></div></div>
+<div class="row" style="gap: 16px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/></svg><div><div class="lbl">Exercise time</div><div class="val">30 mins</div></div></div>
+<div class="row" style="gap: 16px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><div><div class="lbl">Exercise type</div><div class="val">Strength</div></div></div>
+<div class="row" style="gap: 16px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true"><rect x="5" y="6.5" width="3" height="11" rx="1"/><rect x="16" y="6.5" width="3" height="11" rx="1"/><path d="M2.5 9.5v5M21.5 9.5v5M8 12h8"/></svg><div><div class="lbl">Equipment needed</div><div class="val">Dumbbells, Olympic barbell, bench, cable</div></div></div>
+</div>
+<div style="flex: 1"></div>
+<button class="btn" onClick="{{startWorkout}}">{{legsCta}}</button>
+</div>
+</div>
+</div>
+
+<!-- card 2: food -->
+<div class="{{peek2}}" style="flex: none; width: 304px; height: 528px; scroll-snap-align: center; position: relative">
+<div onClick="{{flip2}}" style="position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform: rotateY({{rot2}}deg); cursor: pointer">
+<div style="position: absolute; inset: 0; backface-visibility: hidden; border-radius: 28px; overflow: hidden; background: #151B27">
+<img src="img/bowl.jpg" alt="Grilled chicken bowl with eggs, corn and vegetables" style="width: 304px; height: 362px; object-fit: cover; display: block">
+<span style="position: absolute; top: 18px; right: 18px; background: #B4F441; color: #0E131B; font: 700 12px Mulish; letter-spacing: .06em; padding: 7px 12px; border-radius: 14px">{{mealBadge}}</span>
+<div style="padding: 16px 22px 0">
+<div class="disp" style="font-size: 34px">Grilled chicken bowl</div>
+<div class="sub" style="margin-top: 4px">55 g of protein</div>
+<div class="row" style="justify-content: space-between; margin-top: 18px; text-align: center; font: 500 13px Mulish">
+<div style="width: 76px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C9FC2" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/></svg><div>20 mins</div></div>
+<div style="width: 76px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C9FC2" stroke-width="1.8" aria-hidden="true"><path d="M5 20v-3M10 20v-7M15 20v-11M20 20V4"/></svg><div>Easy</div></div>
+<div style="width: 76px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8C9FC2" stroke-width="1.6" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.7-2.6-6.2-4.4-8.6-.6 2-1.6 3-2.9 3.6C12 6.6 10.3 4 8 2c.4 3-3 5.8-3 11.2C5 19.3 8 22 12 22z"/></svg><div>585 kcal</div></div>
+</div>
+</div>
+</div>
+<div style="position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(180deg); border-radius: 28px; background: #151B27; padding: 28px 24px; display: flex; flex-direction: column">
+<div class="disp" style="font-size: 36px">Grilled chicken bowl</div>
+<div class="sub" style="margin-top: 6px">High protein · Dinner</div>
+<div class="row" style="gap: 8px; margin-top: 26px">
+<div style="flex: 1; background: #1E2532; border-radius: 16px; padding: 12px"><div class="lbl">Protein</div><div class="val">55 g</div></div>
+<div style="flex: 1; background: #1E2532; border-radius: 16px; padding: 12px"><div class="lbl">Carbs</div><div class="val">48 g</div></div>
+<div style="flex: 1; background: #1E2532; border-radius: 16px; padding: 12px"><div class="lbl">Fat</div><div class="val">19 g</div></div>
+</div>
+<p style="margin: 22px 0 0; font: 400 15px/1.5 Mulish; color: #D7DCE5">Chicken breast, boiled eggs, corn, cucumber, cherry tomatoes, purple cabbage and edamame over crisp lettuce. Picked to help your legs recover after today's session.</p>
+<div style="flex: 1"></div>
+<button class="btn" onClick="{{toRecipe}}">See recipe</button>
+</div>
+</div>
+</div>
+</div>
+<div class="row" style="justify-content: center; gap: 4px; margin-top: 8px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+<button aria-label="{{d.label}}" onClick="{{d.go}}" style="width: 24px; height: 24px; border: 0; background: none; display: flex; align-items: center; justify-content: center; padding: 0"><span style="display: block; height: 6px; border-radius: 3px; width: {{d.w}}px; background: {{d.bg}}; transition: width .3s"></span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ WORKOUT SESSION ============ -->
+<sc-if value="{{on.session}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="background: #F3EEE4">
+<img src="img/live.jpg" alt="Live camera view of a deadlift with muscle tracking overlay" style="position: absolute; left: 0; top: 0; width: 402px; height: 690px; object-fit: cover">
+<button class="ib" aria-label="End workout" onClick="{{endWorkout}}" style="position: absolute; left: 24px; top: 64px; background: rgba(14,19,27,.08); color: #0E131B"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<img src="img/coach.jpg" alt="Coach demo" style="position: absolute; right: 24px; top: 60px; width: 96px; height: 104px; object-fit: cover; border-radius: 20px; border: 2px solid #fff">
+<div class="row rise" style="position: absolute; left: 50%; top: 186px; transform: translateX(-50%); gap: 8px; background: rgba(14,19,27,.82); color: #F6F6F6; border-radius: 22px; padding: 10px 16px; font: 600 14px Mulish; white-space: nowrap"><span style="width: 8px; height: 8px; border-radius: 4px; background: #B4F441"></span>{{cue}}</div>
+<button aria-label="{{pauseLabel}}" onClick="{{togglePause}}" style="position: absolute; left: 165px; top: 300px; width: 72px; height: 72px; border-radius: 36px; border: 2px solid rgba(255,255,255,.9); background: rgba(14,19,27,.25); display: flex; align-items: center; justify-content: center">
+<sc-if value="{{paused}}" hint-placeholder-val="{{false}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></sc-if>
+<sc-if value="{{playing}}" hint-placeholder-val="{{true}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></sc-if>
+</button>
+<sc-if value="{{resting}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 24px; right: 24px; top: 400px; background: rgba(14,19,27,.88); border-radius: 22px; padding: 18px; text-align: center">
+<div class="sub">Rest</div><div class="val" style="font-size: 26px">Next set in {{restLeft}}s</div>
+</div>
+</sc-if>
+<div style="position: absolute; left: 0; right: 0; top: 560px; height: 130px; background: linear-gradient(180deg, rgba(14,19,27,0), rgba(14,19,27,.92)); padding: 0 24px 16px; display: flex; align-items: flex-end; justify-content: space-between">
+<div><div style="font: 500 13px Mulish; color: #D7DCE5">Set {{setNum}} of 3</div><div class="disp" style="font-size: 36px; color: #fff">Deadlift</div></div>
+<div class="row" style="gap: 22px; align-items: flex-end">
+<div><div style="font: 500 13px Mulish; color: #D7DCE5">Reps</div><div style="font: 600 40px/1 'Barlow Semi Condensed', sans-serif"><span style="color: #B4F441">{{reps}}</span><span style="color: #A4A4A4"> / 12</span></div></div>
+<div><div style="font: 500 13px Mulish; color: #D7DCE5">Accuracy</div><div style="font: 600 40px/1 'Barlow Semi Condensed', sans-serif; color: #fff">{{acc}}<span style="font-size: 20px; color: #A4A4A4">%</span></div></div>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; top: 690px; bottom: 0; background: #0E131B">
+<div style="height: 3px; background: #242F42"><div style="height: 3px; background: #B4F441; width: {{sessPct}}%; transition: width .9s linear"></div></div>
+<div style="text-align: center; margin-top: 10px; font: 600 15px 'Barlow Semi Condensed', sans-serif; color: #B4F441">{{clock}}</div>
+<div class="row" style="justify-content: space-between; padding: 6px 24px 0">
+<button onClick="{{skipSet}}" style="width: 96px; height: 44px; border-radius: 22px; border: 1.5px solid #405377; background: none; color: #F6F6F6; font: 600 13px Mulish">Skip set</button>
+<img class="orb live" src="img/orb.png" alt="Bod is watching your form" style="width: 116px; height: 116px; margin-top: -6px">
+<div style="width: 96px; display: flex; justify-content: flex-end"><button class="ib" aria-label="Message Bod" onClick="{{toChat}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14h8"/></svg></button></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ WORKOUT DONE ============ -->
+<sc-if value="{{on.done}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="padding: 74px 24px 40px; align-items: center">
+<img class="orb" src="img/check.png" alt="" style="width: 190px; height: 186px">
+<div class="disp rise" style="font-size: 44px; margin-top: 8px">Workout complete</div>
+<div class="sub" style="margin-top: 6px">Power legs · Deadlift 3 × 12</div>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 26px">
+<div style="background: #151B27; border-radius: 18px; padding: 16px"><div class="lbl">Time</div><div class="val" style="font-size: 26px">{{clock}}</div></div>
+<div style="background: #151B27; border-radius: 18px; padding: 16px"><div class="lbl">Calories</div><div class="val" style="font-size: 26px">{{kcal}} kcal</div></div>
+<div style="background: #151B27; border-radius: 18px; padding: 16px"><div class="lbl">Avg. accuracy</div><div class="val" style="font-size: 26px">{{avgAcc}}%</div></div>
+<div style="background: #151B27; border-radius: 18px; padding: 16px"><div class="lbl">Reps</div><div class="val" style="font-size: 26px">{{totalReps}}</div></div>
+</div>
+<div style="width: 100%; background: #151B27; border-radius: 18px; padding: 18px; margin-top: 10px">
+<div class="lbl">AI insight</div>
+<div style="font: 600 20px/1.3 'Barlow Semi Condensed', sans-serif; color: #B4F441; margin-top: 4px">Your back stayed flat on every rep of set 3. Next week we add 5 kg.</div>
+</div>
+<div style="flex: 1"></div>
+<button class="btn" onClick="{{toHome}}">Back to home</button>
+</div>
+</sc-if>
+
+<!-- ============ RECIPE ============ -->
+<sc-if value="{{on.recipe}}" hint-placeholder-val="{{false}}">
+<div class="scr">
+<div style="flex: 1; overflow-y: auto; scrollbar-width: none">
+<div style="position: relative; height: 330px">
+<img src="img/bowl.jpg" alt="Grilled chicken bowl" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<button class="ib" aria-label="Back to home" onClick="{{toHome}}" style="position: absolute; left: 24px; top: 64px; background: rgba(14,19,27,.7)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+</div>
+<div style="margin-top: -32px; position: relative; background: #0E131B; border-radius: 32px 32px 0 0; padding: 28px 24px 120px">
+<div class="disp" style="font-size: 40px">Grilled chicken bowl</div>
+<div class="sub" style="margin-top: 6px">High protein</div>
+<div class="row" style="gap: 8px; margin-top: 20px">
+<div style="flex: 1; background: #151B27; border-radius: 16px; padding: 12px"><div class="lbl">Protein</div><div class="val">55 g</div></div>
+<div style="flex: 1; background: #151B27; border-radius: 16px; padding: 12px"><div class="lbl">Energy</div><div class="val">585 kcal</div></div>
+<div style="flex: 1; background: #151B27; border-radius: 16px; padding: 12px"><div class="lbl">Prep</div><div class="val">20 mins</div></div>
+</div>
+<div class="row" style="gap: 12px; margin-top: 28px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true"><path d="M3 10h18l-2 10H5zM8 10l4-6 4 6M9 14v3M12 14v3M15 14v3"/></svg><div style="font: 500 24px 'Barlow Semi Condensed', sans-serif">Ingredients</div></div>
+<div style="display: flex; flex-direction: column; margin-top: 10px">
+<sc-for list="{{ingredients}}" as="it" hint-placeholder-count="8">
+<div class="row" style="justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #1E2532; font: 500 15px Mulish"><span><b style="color: #F6F6F6">{{it.q}}</b> <span style="color: #D7DCE5">{{it.n}}</span></span><span style="color: #A4A4A4; font-size: 13px">{{it.k}}</span></div>
+</sc-for>
+</div>
+<div class="row" style="gap: 12px; margin-top: 28px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><div style="font: 500 24px 'Barlow Semi Condensed', sans-serif">Process</div></div>
+<div style="display: flex; flex-direction: column; gap: 14px; margin-top: 14px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<div class="row" style="gap: 14px; align-items: flex-start"><span style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #1E2532; color: #B4F441; font: 700 13px/28px Mulish; text-align: center">{{st.n}}</span><span style="font: 400 15px/1.5 Mulish; color: #D7DCE5">{{st.t}}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 24px 36px; background: linear-gradient(180deg, rgba(14,19,27,0), #0E131B 30%)">
+<button class="btn" onClick="{{logMeal}}">{{mealCta}}</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ PROFILE ============ -->
+<sc-if value="{{on.profile}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="padding-top: 54px">
+<div class="row" style="height: 64px; padding: 0 24px; justify-content: space-between">
+<button class="ib" aria-label="Back to home" onClick="{{toHome}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<div style="font: 500 15px Mulish; letter-spacing: .06em">MY PROFILE</div>
+<button class="ib" aria-label="Sign out" onClick="{{toWelcome}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg></button>
+</div>
+<div class="row" style="padding: 12px 24px 22px; justify-content: space-between">
+<div>
+<div style="font: 400 36px/1 'FK Screamer Upright', 'Barlow Semi Condensed', sans-serif; margin-bottom: 10px">Hi Rebecca,</div>
+<div style="display: grid; grid-template-columns: 64px auto; row-gap: 6px; font: 500 15px Mulish">
+<span style="color: #B4F441">Level</span><span>Beginner</span>
+<span style="color: #B4F441">Focus</span><span>{{focus}}</span>
+<span style="color: #B4F441">Goal</span><span>3× / week</span>
+</div>
+</div>
+<img src="img/rebecca.jpg" alt="Rebecca" style="width: 116px; height: 116px; border-radius: 58px; object-fit: cover; border: 3px solid #242F42">
+</div>
+<div class="track" ref="{{setPTrack}}" onScroll="{{onPTrack}}">
+
+<div style="flex: none; width: 304px; height: 400px; scroll-snap-align: center; background: #151B27; border-radius: 28px; padding: 24px; display: flex; flex-direction: column">
+<div class="disp" style="font-size: 32px">Personal bests</div>
+<div class="sub" style="margin-top: 4px">Longest streak 12 weeks</div>
+<div class="lbl" style="margin-top: 26px">AI insight</div>
+<div style="font: 600 26px/1.15 'Barlow Semi Condensed', sans-serif; color: #B4F441; margin-top: 4px">You log your best workouts on Mondays.</div>
+<div style="flex: 1"></div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="row" style="gap: 14px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-6.8 0-3.7-2.6-6.2-4.4-8.6-.6 2-1.6 3-2.9 3.6C12 6.6 10.3 4 8 2c.4 3-3 5.8-3 11.2C5 19.3 8 22 12 22z"/></svg><div><div class="lbl">Longest streak</div><div class="val">15 days</div></div></div>
+<div class="row" style="gap: 14px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B4F441" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3 2 6M19 3l3 3"/></svg><div><div class="lbl">Fastest 5K</div><div class="val">28:15 min</div></div></div>
+</div>
+</div>
+
+<div style="flex: none; width: 304px; height: 400px; scroll-snap-align: center; background: #151B27; border-radius: 28px; padding: 24px; display: flex; flex-direction: column">
+<div class="disp" style="font-size: 32px">Activity overview</div>
+<div class="sub" style="margin-top: 4px">Your training this week</div>
+<div class="row" style="align-items: flex-end; justify-content: space-between; height: 150px; margin-top: 28px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 28px"><div style="width: 22px; border-radius: 4px; height: {{b.h}}px; background: {{b.bg}}"></div><span class="lbl">{{b.d}}</span></div>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<div class="row" style="gap: 28px">
+<div><div class="row" style="gap: 6px; color: #B4F441; font: 600 13px Mulish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/></svg>Active time</div><div class="val" style="margin-top: 4px">{{activeTime}}</div></div>
+<div><div class="row" style="gap: 6px; color: #B4F441; font: 600 13px Mulish"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="6.5" width="3" height="11" rx="1"/><rect x="16" y="6.5" width="3" height="11" rx="1"/><path d="M2.5 9.5v5M21.5 9.5v5M8 12h8"/></svg>Workouts</div><div class="val" style="margin-top: 4px">{{workouts}} / week</div></div>
+</div>
+</div>
+
+<div style="flex: none; width: 304px; height: 400px; scroll-snap-align: center; background: #151B27; border-radius: 28px; padding: 24px; display: flex; flex-direction: column">
+<div class="disp" style="font-size: 32px">Progress snapshot</div>
+<div class="sub" style="margin-top: 4px">October – December</div>
+<div style="display: flex; flex-direction: column; gap: 16px; margin-top: 30px">
+<sc-for list="{{goalsBars}}" as="g" hint-placeholder-count="3">
+<div><div class="row" style="justify-content: space-between"><span class="lbl" style="font-size: 13px">{{g.n}}</span><span class="lbl">{{g.p}}%</span></div><div style="height: 10px; border-radius: 5px; background: #242F42; margin-top: 6px"><div style="height: 10px; border-radius: 5px; width: {{g.p}}%; background: {{g.bg}}"></div></div></div>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<div class="row" style="gap: 28px">
+<div><div style="color: #B4F441; font: 600 13px Mulish">Streak</div><div class="val" style="margin-top: 4px">6 weeks</div></div>
+<div><div style="color: #B4F441; font: 600 13px Mulish">Goal</div><div class="val" style="margin-top: 4px">−2% body fat</div></div>
+</div>
+</div>
+</div>
+<div class="row" style="justify-content: center; gap: 4px; margin-top: 10px">
+<sc-for list="{{pdots}}" as="d" hint-placeholder-count="3">
+<button aria-label="{{d.label}}" onClick="{{d.go}}" style="width: 24px; height: 24px; border: 0; background: none; display: flex; align-items: center; justify-content: center; padding: 0"><span style="display: block; height: 6px; border-radius: 3px; width: {{d.w}}px; background: {{d.bg}}; transition: width .3s"></span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ DOCK: orb + keyboard (home, profile) ============ -->
+<sc-if value="{{on.dock}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 0; right: 0; bottom: 16px; height: 104px; display: flex; align-items: center; justify-content: center; z-index: 4">
+<button aria-label="Talk to Bod" onClick="{{toVoice}}" style="width: 100px; height: 100px; border: 0; border-radius: 50px; padding: 0; background: none"><img class="orb" src="img/orb.png" alt="" style="width: 100px; height: 100px; display: block"></button>
+<button class="ib" aria-label="Type to Bod" onClick="{{toChat}}" style="position: absolute; right: 24px; bottom: 8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14h8"/></svg></button>
+</div>
+</sc-if>
+
+<!-- ============ VOICE ============ -->
+<sc-if value="{{on.voice}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="padding: 54px 24px 40px">
+<div class="row" style="height: 64px; justify-content: space-between">
+<button class="ib" aria-label="Close voice chat" onClick="{{toHome}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<div class="disp" style="font-size: 28px">BODIQ</div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<button aria-label="Ask again" onClick="{{toVoice}}" style="border: 0; background: none; padding: 0; border-radius: 150px"><img class="orb live" src="img/orb.png" alt="" style="width: 296px; height: 296px; display: block"></button>
+<div class="sub" style="margin-top: 26px">{{vStatus}}</div>
+<sc-if value="{{vHeard}}" hint-placeholder-val="{{false}}"><p class="rise" style="margin: 14px 0 0; text-align: center; font: 500 17px/1.45 Mulish; color: #A4A4A4">“Can we keep today's workout short? I only have 20 minutes.”</p></sc-if>
+<sc-if value="{{vReply}}" hint-placeholder-val="{{false}}"><p class="rise" style="margin: 16px 0 0; text-align: center; font: 500 23px/1.3 'Barlow Semi Condensed', sans-serif">Done. Power legs is now 20 minutes: deadlifts, goblet squats and lunges, three rounds.</p></sc-if>
+<sc-if value="{{vListen}}" hint-placeholder-val="{{true}}"><p style="margin: 14px 0 0; text-align: center; font: 500 24px 'Barlow Semi Condensed', sans-serif">How can I help you today?</p></sc-if>
+</div>
+<div class="row" style="justify-content: space-between">
+<div class="lbl" style="width: 200px">Prototype: Bod plays a sample request.</div>
+<button class="ib" aria-label="Switch to typing" onClick="{{toChat}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14h8"/></svg></button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ TEXT CHAT ============ -->
+<sc-if value="{{on.chat}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="padding-top: 54px">
+<div class="row" style="height: 64px; padding: 0 24px; justify-content: space-between; border-bottom: 1px solid #1E2532">
+<button class="ib" aria-label="Back" onClick="{{chatBack}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+<div class="row" style="gap: 10px"><img class="orb" src="img/orb.png" alt="" style="width: 40px; height: 40px"><div><div style="font: 600 17px 'Barlow Semi Condensed', sans-serif">Bod</div><div class="lbl">Your AI coach · on-device</div></div></div>
+<button class="ib" aria-label="Switch to voice" onClick="{{toVoice}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+</div>
+<div ref="{{setLog}}" style="flex: 1; overflow-y: auto; padding: 20px 20px 10px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+<sc-if value="{{m.mine}}" hint-placeholder-val="{{false}}"><div class="rise" style="align-self: flex-end; max-width: 78%; background: #B4F441; color: #0E131B; border-radius: 20px 20px 6px 20px; padding: 12px 16px; font: 500 15px/1.45 Mulish">{{m.text}}</div></sc-if>
+<sc-if value="{{m.bod}}" hint-placeholder-val="{{true}}"><div class="rise" style="align-self: flex-start; max-width: 82%; background: #1E2532; color: #F6F6F6; border-radius: 20px 20px 20px 6px; padding: 12px 16px; font: 500 15px/1.45 Mulish">{{m.text}}</div></sc-if>
+</sc-for>
+<sc-if value="{{botTyping}}" hint-placeholder-val="{{false}}"><div class="typing" style="align-self: flex-start; background: #1E2532; border-radius: 20px; padding: 14px 18px; display: flex; gap: 5px"><span style="width: 7px; height: 7px; border-radius: 4px; background: #B4F441"></span><span style="width: 7px; height: 7px; border-radius: 4px; background: #B4F441"></span><span style="width: 7px; height: 7px; border-radius: 4px; background: #B4F441"></span></div></sc-if>
+</div>
+<div style="display: flex; gap: 8px; overflow-x: auto; padding: 8px 20px; scrollbar-width: none">
+<sc-for list="{{suggest}}" as="s" hint-placeholder-count="3">
+<button class="chip" onClick="{{s.send}}" style="flex: none; height: 38px; font-size: 13px; border-color: #405377">{{s.t}}</button>
+</sc-for>
+</div>
+<div class="row" style="gap: 10px; padding: 8px 20px 34px">
+<input id="chatInput" value="{{draft}}" onChange="{{setDraft}}" onKeyDown="{{draftKey}}" placeholder="Message Bod" aria-label="Message Bod" style="flex: 1; height: 50px; border-radius: 25px; background: #151B27; border: 1.5px solid #405377; color: #F6F6F6; font: 500 16px Mulish; padding: 0 20px; outline: none">
+<button class="ib" aria-label="Send" onClick="{{sendDraft}}" style="width: 50px; height: 50px; background: #B4F441; color: #0E131B"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+</div>
+</sc-if>
+
+<!-- ============ TOAST ============ -->
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+<div class="row rise" style="position: absolute; left: 24px; right: 24px; top: 128px; z-index: 9; gap: 10px; background: #F6F6F6; color: #0E131B; border-radius: 16px; padding: 14px 16px; font: 600 14px Mulish; box-shadow: 0 10px 30px rgba(0,0,0,.35)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#405377" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>{{toast}}</div>
+</sc-if>
+
+<div style="position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: #F6F6F6; opacity: .9; z-index: 10"></div>
+</div>
+</div>
+</div>
+</template>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+{
+/* Small renderer: draws the <template> below from renderVals(), with React underneath.
+   {{path}} looks a value up, <sc-if value> shows or hides, <sc-for list as> repeats. */
+const h=React.createElement;
+const look=(p,v)=>{p=p.trim();return p==='true'?true:p==='false'?false:p.split('.').reduce((o,k)=>o==null?o:o[k],v)};
+const fill=(s,v)=>{const m=/^\s*\{\{([^}]+)\}\}\s*$/.exec(s);return m?look(m[1],v):s.replace(/\{\{([^}]+)\}\}/g,(_,p)=>look(p,v)??'')};
+const camel=s=>s.replace(/-([a-z])/g,(_,c)=>c.toUpperCase());
+const NAMES={class:'className',for:'htmlFor',autocomplete:'autoComplete',onclick:'onClick',onchange:'onChange',onkeydown:'onKeyDown',onscroll:'onScroll'};
+const css=s=>Object.fromEntries(s.split(/;(?![^(]*\))/).filter(x=>x.includes(':')).map(x=>{const i=x.indexOf(':');return [camel(x.slice(0,i).trim()),x.slice(i+1).trim()]}));
+const kids=(n,v)=>[...n.childNodes].map((c,i)=>draw(c,v,i));
+function draw(n,v,key){
+ if(n.nodeType===3)return /^\s*\n\s*$/.test(n.data)?null:String(fill(n.data,v)??'');
+ if(n.nodeType!==1)return null;
+ const tag=n.localName;
+ if(tag==='sc-if')return fill(n.getAttribute('value'),v)?h(React.Fragment,{key},...kids(n,v)):null;
+ if(tag==='sc-for')return h(React.Fragment,{key},(fill(n.getAttribute('list'),v)||[]).map((x,i)=>h(React.Fragment,{key:i},...kids(n,{...v,[n.getAttribute('as')]:x}))));
+ const p={key};
+ for(const a of n.attributes){const k=NAMES[a.name]||(/^(aria|data)-/.test(a.name)?a.name:camel(a.name));const x=fill(a.value,v);p[k]=k==='style'?css(x):x}
+ return h(tag,p,...kids(n,v));
+}
+class Logic extends React.Component{render(){const v=this.renderVals();return h(React.Fragment,null,...kids(document.getElementById('app-template').content,v))}}
+
+class Component extends Logic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      screen: 'welcome', from: 'home', email: '', pw: '', showPw: false,
+      qi: 0, typing: false, custom: '',
+      picks: { goals: [], struggles: [], injuries: [], likes: [] },
+      slide: 1, pslide: 0, flip: -1, flippedOnce: false, legsDone: false, mealLogged: false,
+      set: 1, reps: 0, secs: 0, paused: false, rest: 0, accs: [], acc: 94,
+      vphase: 'listen', draft: '', botTyping: false, toast: '',
+      msgs: [{ id: 1, mine: false, text: 'Hi Rebecca, how can I help you today?' }]
+    };
+    this.timers = [];
+    this._init = JSON.parse(JSON.stringify(this.state));
+    this.Q = [
+      { key: 'goals', title: 'Tell me about your fitness goals', hint: 'Pick everything that matters to you.', opts: ['Build strength', 'Lose fat', 'Improve endurance', 'Better mobility', 'More energy'] },
+      { key: 'struggles', title: 'What usually gets in the way?', hint: 'No judgement. This helps me plan around it.', opts: ['Consistency', 'Motivation', 'Not enough time', 'Knowing what to do', 'Recovering from injury'] },
+      { key: 'injuries', title: 'Any injuries I should know about?', hint: 'I will adapt exercises to protect them.', opts: ['None', 'Knee', 'Lower back', 'Shoulder', 'Wrist', 'Ankle'] },
+      { key: 'likes', title: 'What do you enjoy doing?', hint: 'Workouts you like are workouts you keep.', opts: ['Cardio', 'Weights', 'HIIT', 'Running', 'Yoga', 'Pilates'] }
+    ];
+    this._initQ = JSON.parse(JSON.stringify(this.Q));
+  }
+  componentDidMount() {
+    this.rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this._ps = { screen: this.state.screen, msgs: this.state.msgs, botTyping: false };
+    this.iv = setInterval(() => this.tick(), 1000);
+  }
+  componentWillUnmount() { clearInterval(this.iv); this.clearT(); }
+  componentDidUpdate() {
+    const s = this.state.screen;
+    const ps = this._ps || { screen: s, msgs: this.state.msgs, botTyping: false };
+    this._ps = { screen: s, msgs: this.state.msgs, botTyping: this.state.botTyping };
+    if (s !== ps.screen) {
+      if (s === 'home' && this.track) this.track.scrollLeft = this.state.slide * 320;
+      if (s === 'profile' && this.pTrack) this.pTrack.scrollLeft = this.state.pslide * 320;
+    }
+    if (s === 'chat' && this.log && (ps.msgs !== this.state.msgs || ps.botTyping !== this.state.botTyping || ps.screen !== s)) this.log.scrollTop = this.log.scrollHeight;
+  }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  clearT() { this.timers.forEach(clearTimeout); this.timers = []; }
+  go(screen, extra) {
+    this.clearT();
+    this.setState(Object.assign({ screen: screen, flip: -1 }, extra || {}));
+    if (screen === 'ready') this.later(() => this.go('home'), 2200);
+    if (screen === 'voice') {
+      this.later(() => this.setState({ vphase: 'heard' }), 2400);
+      this.later(() => this.setState({ vphase: 'reply' }), 4200);
+    }
+  }
+  flash(t) { this.setState({ toast: t }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); }
+  tick() {
+    const st = this.state;
+    if (st.screen !== 'session' || st.paused) return;
+    if (st.rest > 0) { this.setState({ rest: st.rest - 1, secs: st.secs + 10 }); return; }
+    const acc = 89 + Math.round(Math.random() * 9);
+    const reps = st.reps + 1;
+    const accs = st.accs.concat(acc);
+    if (reps >= 12) {
+      if (st.set >= 3) { this.setState({ reps: 12, accs: accs, acc: acc, secs: st.secs + 4 }); this.later(() => this.finish(), 700); return; }
+      this.setState({ reps: 0, set: st.set + 1, rest: 4, accs: accs, acc: acc, secs: st.secs + 4 });
+      return;
+    }
+    this.setState({ reps: reps, accs: accs, acc: acc, secs: st.secs + 4 });
+  }
+  finish() { if (this.state.screen === 'session') this.go('done', { legsDone: true }); }
+  pick(key, label) {
+    const p = Object.assign({}, this.state.picks);
+    let cur = p[key].slice();
+    if (cur.indexOf(label) >= 0) cur = cur.filter(x => x !== label);
+    else if (key === 'injuries' && label === 'None') cur = ['None'];
+    else cur = cur.filter(x => x !== 'None').concat(label);
+    p[key] = cur;
+    this.setState({ picks: p });
+  }
+  addCustom() {
+    const t = this.state.custom.trim();
+    if (!t) return;
+    const q = this.Q[this.state.qi];
+    q.opts = q.opts.indexOf(t) >= 0 ? q.opts : q.opts.concat(t);
+    this.pick(q.key, t);
+    this.setState({ custom: '' });
+  }
+  reply(t) {
+    const s = t.toLowerCase();
+    if (/knee|hurt|pain|injur/.test(s)) return 'Thanks for flagging it. I swapped deadlifts for hip thrusts and capped squat depth so your knee stays comfortable. If the pain is sharp, we rest today.';
+    if (/eat|food|meal|protein|hungry/.test(s)) return 'Aim for 30 to 40 g of protein within two hours of training. Your grilled chicken bowl has 55 g and is on your Home cards.';
+    if (/short|time|swap|quick|minutes/.test(s)) return 'Done. Power legs is now a 20 minute version: deadlifts, goblet squats and walking lunges, three rounds.';
+    if (/progress|how am i|doing/.test(s)) return 'You trained 5 times this week, up from 3. Consistency is your biggest win so far.';
+    return 'Got it. I will factor that into tomorrow\u2019s plan. Anything else on your mind?';
+  }
+  send(t) {
+    t = (t || '').trim();
+    if (!t || this.state.botTyping) return;
+    const msgs = this.state.msgs.concat({ id: Date.now(), mine: true, text: t });
+    this.setState({ msgs: msgs, draft: '', botTyping: true });
+    this.later(() => this.setState({ botTyping: false, msgs: this.state.msgs.concat({ id: Date.now() + 1, mine: false, text: this.reply(t) }) }), 1300);
+  }
+  scrollTo(el, i) { if (el) el.scrollTo({ left: i * 320, behavior: this.rm ? 'auto' : 'smooth' }); }
+  renderVals() {
+    const st = this.state, s = st.screen;
+    const obSteps = { ob1: 10, ob2: 20, ob3: 30, q: 40 + st.qi * 10, summary: 85, ready: 100 };
+    const intro = s === 'ob1' || s === 'ob2' || s === 'ob3';
+    const on = {
+      welcome: s === 'welcome', email: s === 'email', intro: intro, ob2: s === 'ob2', q: s === 'q', summary: s === 'summary', ready: s === 'ready',
+      obHeader: intro || s === 'q' || s === 'summary' || s === 'ready',
+      home: s === 'home', session: s === 'session', done: s === 'done', recipe: s === 'recipe', profile: s === 'profile',
+      voice: s === 'voice', chat: s === 'chat', dock: s === 'home' || s === 'profile'
+    };
+    const introCopy = {
+      ob1: ['Hi, I\u2019m Bod.\nLet me help you get to your best self.', 'Hi Bod'],
+      ob2: ['I\u2019ll need mic access\nto talk with you.', 'Allow access'],
+      ob3: ['Great! Let\u2019s get\nto know you.', 'Let\u2019s start']
+    }[s] || ['', ''];
+    const q = this.Q[st.qi];
+    const sel = st.picks[q.key];
+    const join = a => a.length ? a.join(', ') : 'Not set yet';
+    const mm = n => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+    const avg = st.accs.length ? Math.round(st.accs.reduce((a, b) => a + b, 0) / st.accs.length) : 0;
+    const cues = ['Hinge at the hips, chest proud', 'Keep your back flat', 'Drive through your heels', 'Bar close to your shins', 'Squeeze glutes at the top'];
+    const flipTo = i => () => this.setState({ flip: st.flip === i ? -1 : i, flippedOnce: true });
+    const dot = (cur, el, n, name) => Array.from({ length: n }, (_, i) => ({ w: i === cur ? 22 : 6, bg: i === cur ? '#B4F441' : '#405377', label: 'Show ' + name[i], go: () => this.scrollTo(el(), i) }));
+    const stop = fn => e => { if (e && e.stopPropagation) e.stopPropagation(); fn(); };
+    const wk = 5 + (st.legsDone ? 1 : 0);
+    return {
+      on: on, obPct: obSteps[s] || 0,
+      introText: introCopy[0], introCta: introCopy[1],
+      introNext: () => { this.go(s === 'ob1' ? 'ob2' : s === 'ob2' ? 'ob3' : 'q', s === 'ob2' ? { qi: 0 } : {}); if (s === 'ob2') this.flash('Microphone on. Just talk to me.'); },
+      email: st.email, pw: st.pw, pwType: st.showPw ? 'text' : 'password',
+      emailBad: !(/\S+@\S+\.\S+/.test(st.email) && st.pw.length >= 6),
+      setEmail: e => this.setState({ email: e.target.value }), setPw: e => this.setState({ pw: e.target.value }),
+      togglePw: e => { e.preventDefault(); this.setState({ showPw: !st.showPw }); },
+      toOb: () => this.go('ob1'), toEmail: () => this.go('email'), toWelcome: () => this.go('welcome', { qi: 0 }),
+      skip: () => this.go('home', { picks: { goals: ['Build strength', 'Lose fat'], struggles: ['Consistency'], injuries: ['Knee'], likes: ['Cardio'] } }),
+      qNum: st.qi + 1,
+      q: { title: q.title, hint: q.hint, options: q.opts.map(o => ({ label: o, on: sel.indexOf(o) >= 0, cls: sel.indexOf(o) >= 0 ? 'on' : '', pick: () => this.pick(q.key, o) })) },
+      qEmpty: sel.length === 0,
+      qNext: () => st.qi < 3 ? this.setState({ qi: st.qi + 1, typing: false }) : this.go('summary'),
+      qBack: () => st.qi > 0 ? this.setState({ qi: st.qi - 1 }) : this.go('ob3'),
+      typing: st.typing, toggleTyping: () => this.setState({ typing: !st.typing }),
+      custom: st.custom, setCustom: e => this.setState({ custom: e.target.value }),
+      customKey: e => { if (e.key === 'Enter') this.addCustom(); }, addCustom: () => this.addCustom(),
+      sum: { goals: join(st.picks.goals), struggles: join(st.picks.struggles), injuries: join(st.picks.injuries), likes: join(st.picks.likes) },
+      toReady: () => this.go('ready'), editAnswers: () => this.go('q', { qi: 0 }),
+      toHome: () => this.go('home'), toProfile: () => this.go('profile'),
+      toVoice: () => this.go('voice', { vphase: 'listen' }),
+      toChat: () => this.go('chat', { from: s === 'chat' || s === 'voice' ? st.from : s, paused: s === 'session' ? true : st.paused }),
+      chatBack: () => this.go(st.from || 'home'),
+      today: new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }),
+      setTrack: el => { this.track = el; }, setPTrack: el => { this.pTrack = el; }, setLog: el => { this.log = el; },
+      onTrack: e => { const i = Math.round(e.currentTarget.scrollLeft / 320); if (i !== st.slide) this.setState({ slide: i, flip: -1 }); },
+      onPTrack: e => { const i = Math.round(e.currentTarget.scrollLeft / 320); if (i !== st.pslide) this.setState({ pslide: i }); },
+      dots: dot(st.slide, () => this.track, 3, ['Fire abs', 'Power legs', 'Grilled chicken bowl']),
+      pdots: dot(st.pslide, () => this.pTrack, 3, ['Personal bests', 'Activity overview', 'Progress snapshot']),
+      peek0: !st.flippedOnce && st.flip === -1 && st.slide === 0 ? 'peek' : '', peek1: !st.flippedOnce && st.flip === -1 && st.slide === 1 ? 'peek' : '', peek2: !st.flippedOnce && st.flip === -1 && st.slide === 2 ? 'peek' : '',
+      rot0: st.flip === 0 ? 180 : 0, rot1: st.flip === 1 ? 180 : 0, rot2: st.flip === 2 ? 180 : 0,
+      flip0: flipTo(0), flip1: flipTo(1), flip2: flipTo(2),
+      legsBadge: st.legsDone ? 'COMPLETED' : 'UPCOMING', legsCta: st.legsDone ? 'Train again' : 'Start',
+      mealBadge: st.mealLogged ? 'LOGGED' : 'DINNER',
+      startWorkout: stop(() => this.go('session', { set: 1, reps: 0, secs: 0, rest: 0, accs: [], paused: false })),
+      toRecipe: stop(() => this.go('recipe')),
+      paused: st.paused, playing: !st.paused, pauseLabel: st.paused ? 'Resume' : 'Pause',
+      togglePause: () => this.setState({ paused: !st.paused }),
+      endWorkout: () => this.go('home'),
+      skipSet: () => {
+        const left = 12 - st.reps, accs = st.accs.slice();
+        for (let i = 0; i < left; i++) accs.push(90 + Math.round(Math.random() * 7));
+        const secs = st.secs + left * 4;
+        if (st.set >= 3) { this.setState({ accs: accs, secs: secs, reps: 12 }); this.later(() => this.finish(), 300); }
+        else this.setState({ set: st.set + 1, reps: 0, rest: 0, accs: accs, secs: secs + 40 });
+      },
+      resting: st.rest > 0, restLeft: st.rest,
+      setNum: st.set, reps: st.reps, acc: st.acc, cue: st.paused ? 'Paused. Tap play when ready' : cues[Math.floor(st.secs / 16) % cues.length],
+      sessPct: Math.round(((st.set - 1) * 12 + st.reps) / 36 * 100), clock: mm(st.secs),
+      kcal: Math.max(1, Math.round(st.secs / 60 * 8.5)), avgAcc: avg, totalReps: st.accs.length,
+      ingredients: [
+        { q: '100 g', n: 'grilled chicken breast', k: '165 kcal' }, { q: '2', n: 'boiled eggs', k: '140 kcal' },
+        { q: '½ cup', n: 'edamame', k: '120 kcal' }, { q: '½ cup', n: 'corn', k: '75 kcal' },
+        { q: '1 tsp', n: 'olive oil', k: '40 kcal' }, { q: '½ cup', n: 'purple cabbage, shredded', k: '17 kcal' },
+        { q: '½ cup', n: 'cherry tomatoes', k: '15 kcal' }, { q: '½ cup', n: 'cucumber, diced', k: '8 kcal' },
+        { q: '1 cup', n: 'lettuce', k: '5 kcal' }
+      ],
+      steps: [
+        { n: 1, t: 'Season the chicken breast lightly and grill or pan-sear for 6 minutes a side.' },
+        { n: 2, t: 'Boil the eggs for 9 minutes, cool in cold water, peel and halve.' },
+        { n: 3, t: 'Warm the edamame and corn; dice the cucumber and halve the tomatoes.' },
+        { n: 4, t: 'Build the bowl on lettuce, slice the chicken on top and drizzle with olive oil.' }
+      ],
+      mealCta: st.mealLogged ? 'Logged to today' : 'Log this meal',
+      logMeal: () => { if (!st.mealLogged) { this.setState({ mealLogged: true }); this.flash('Meal logged. 55 g protein added to today.'); } },
+      focus: st.picks.goals[0] || 'Build strength',
+      bars: [['M', 92], ['T', 60], ['W', 110], ['T', 72], ['F', 84], ['S', 40], ['S', st.legsDone ? 96 : 56]].map((b, i) => ({ d: b[0], h: b[1], bg: i === 6 ? '#B4F441' : '#8C9FC2' })),
+      activeTime: st.legsDone ? '4h 05min' : '3h 45min', workouts: wk,
+      goalsBars: [{ n: 'Build strength', p: 62, bg: '#8C9FC2' }, { n: 'Consistency', p: 88, bg: '#B4F441' }, { n: 'Lose fat', p: 45, bg: '#8C9FC2' }],
+      vStatus: st.vphase === 'listen' ? 'Listening' : st.vphase === 'heard' ? 'Thinking' : 'Bod',
+      vListen: st.vphase === 'listen', vHeard: st.vphase !== 'listen', vReply: st.vphase === 'reply',
+      msgs: st.msgs.map(m => ({ text: m.text, mine: m.mine, bod: !m.mine })), botTyping: st.botTyping,
+      suggest: ['My knee hurts today', 'What should I eat after?', 'Make today shorter', 'How am I doing?'].map(t => ({ t: t, send: () => this.send(t) })),
+      draft: st.draft, setDraft: e => this.setState({ draft: e.target.value }),
+      draftKey: e => { if (e.key === 'Enter') this.send(st.draft); }, sendDraft: () => this.send(st.draft),
+      jumps: [
+        ['Welcome and sign in', ['welcome', 'email'], () => this.go('welcome', { qi: 0 })],
+        ['Meet Bod and set up', ['ob1', 'ob2', 'ob3', 'q', 'summary', 'ready'], () => this.go('ob1')],
+        ['Home cards', ['home'], () => this.go('home')],
+        ['Live workout with coach cues', ['session', 'done'], () => this.go('session', { set: 1, reps: 0, secs: 0, rest: 0, accs: [], paused: false })],
+        ['Meal and recipe', ['recipe'], () => this.go('recipe')],
+        ['Profile insights', ['profile'], () => this.go('profile')],
+        ['Talk to Bod', ['voice'], () => this.go('voice', { vphase: 'listen' })],
+        ['Chat with Bod', ['chat'], () => this.go('chat', { from: 'home' })]
+      ].map(j => ({ label: j[0], cur: j[1].indexOf(s) >= 0 ? 'true' : 'false', cls: j[1].indexOf(s) >= 0 ? 'cur' : '', go: j[2] })),
+      restart: () => { this.clearT(); this.Q = JSON.parse(JSON.stringify(this._initQ)); clearTimeout(this.tt); this.setState(JSON.parse(JSON.stringify(this._init))); },
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+ReactDOM.createRoot(document.getElementById('app')).render(h(Component));
+}
+</script>
+</body>
+</html>
